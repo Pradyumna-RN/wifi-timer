@@ -35,20 +35,6 @@
                 android:src="@drawable/ic_add" />
         </com.google.android.material.appbar.MaterialToolbar>
 
-        <!-- Everything below the toolbar scrolls as one sheet: timer card, tabs and times. -->
-        <androidx.core.widget.NestedScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:overScrollMode="never"
-            android:scrollbars="none">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
         <!-- Setup prompt: only visible while full access is missing. -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/statusCard"
@@ -107,7 +93,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    app:backgroundTint="?attr/colorSecondary"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:minWidth="0dp"
@@ -115,11 +100,12 @@
                     android:textAppearance="@style/TextAppearance.RadioScheduler.TimerButton"
                     android:textColor="?attr/colorOnSecondary"
                     android:textSize="14sp"
+                    app:backgroundTint="?attr/colorSecondary"
                     app:cornerRadius="20dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Sleep timer: the lime hero card. It turns the selected radios off when the countdown ends. -->
+        <!-- Sleep timer: the lime hero card. It stays put; only the tray below scrolls. -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/timerCard"
             android:layout_width="match_parent"
@@ -199,16 +185,16 @@
                         style="@style/Widget.Material3.Button"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:stateListAnimator="@null"
-                        app:backgroundTint="?attr/colorOnPrimaryContainer"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:maxLines="1"
                         android:paddingStart="8dp"
                         android:paddingEnd="8dp"
+                        android:stateListAnimator="@null"
                         android:text="@string/timer_start"
                         android:textAppearance="@style/TextAppearance.RadioScheduler.TimerButton"
                         android:textColor="?attr/colorPrimaryContainer"
+                        app:backgroundTint="?attr/colorOnPrimaryContainer"
                         app:cornerRadius="29dp"
                         app:icon="@drawable/ic_play"
                         app:iconGravity="textStart"
@@ -236,23 +222,37 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Pills for the four controls; filled in programmatically and spread
-             edge to edge so they line up with the timer card above. -->
-        <LinearLayout
-            android:id="@+id/actionTabs"
+        <!-- The tray under the timer: tabs and the current control's times scroll together. -->
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            android:orientation="horizontal" />
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
 
-        <!-- The current control's page: header, empty state and its times. Swipe sideways. -->
-        <androidx.viewpager.widget.ViewPager
-            android:id="@+id/actionPager"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:overScrollMode="never" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Pills for the four controls; filled in programmatically and spread
+                     edge to edge so they line up with the timer card above. -->
+                <LinearLayout
+                    android:id="@+id/actionTabs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:orientation="horizontal" />
+
+                <!-- The current control's page: header, empty state and its times. Swipe sideways. -->
+                <androidx.viewpager.widget.ViewPager
+                    android:id="@+id/actionPager"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:overScrollMode="never" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>

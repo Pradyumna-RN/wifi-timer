@@ -159,6 +159,7 @@ public class MainActivity extends ThemedActivity {
         buildTabs(findViewById(R.id.actionTabs));
         actionPager.setCurrentItem(currentTab, false);
         styleTabs(currentTab);
+        actionPager.post(this::fitPagerHeight);
 
         if (getIntent() != null && ACTION_TILE_PREFS.equals(getIntent().getAction())) {
             openTimerSetup();
