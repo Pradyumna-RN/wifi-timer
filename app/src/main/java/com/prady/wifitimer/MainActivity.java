@@ -7,14 +7,13 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.NumberPicker;
+import android.widget.PopupMenu;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -106,6 +105,10 @@ public class MainActivity extends ThemedActivity {
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        View addButton = findViewById(R.id.addButton);
+        addButton.setOnClickListener(view -> openEventDialog(Radio.values()[currentTab], null));
+        PressScale.attach(addButton, 0.92f);
+        bindTitleMenu(toolbar);
 
         store = ScheduleStore.get(this);
 
@@ -869,28 +872,35 @@ public class MainActivity extends ThemedActivity {
 
     // ----------------------------------------------------------------- menu
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.main, menu);
-        return true;
+    /** The app title is the menu now: tapping it opens Run now / Settings. */
+    private void bindTitleMenu(MaterialToolbar toolbar) {
+        CharSequence title = toolbar.getTitle();
+        for (int i = 0; i < toolbar.getChildCount(); i++) {
+            View child = toolbar.getChildAt(i);
+            if (child instanceof TextView && title != null
+                    && title.toString().contentEquals(((TextView) child).getText())) {
+                child.setOnClickListener(this::showTitleMenu);
+                return;
+            }
+        }
     }
 
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-        if (id == R.id.action_add) {
-            openEventDialog(Radio.values()[currentTab], null);
-            return true;
-        }
-        if (id == R.id.action_settings) {
-            startActivity(new Intent(this, SettingsActivity.class));
-            return true;
-        }
-        if (id == R.id.action_run_now) {
-            runNow();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
+    private void showTitleMenu(View anchor) {
+        PopupMenu popup = new PopupMenu(this, anchor);
+        popup.inflate(R.menu.title);
+        popup.setOnMenuItemClickListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.action_settings) {
+                startActivity(new Intent(this, SettingsActivity.class));
+                return true;
+            }
+            if (id == R.id.action_run_now) {
+                runNow();
+                return true;
+            }
+            return false;
+        });
+        popup.show();
     }
 
     /** Manual "Apply now" from the overflow menu. */

@@ -53,7 +53,6 @@
         <item name="rsSwitchOffThumb">@color/on_surface_variant</item>
         <item name="rsTabText">?attr/colorOnSurfaceVariant</item>
         <item name="rsEntryDisabled">?attr/colorOnSurfaceVariant</item>
-        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
 
         <item name="android:colorBackground">@color/background</item>
         <item name="android:windowBackground">@color/background</item>
@@ -101,7 +100,6 @@
         <item name="rsSwitchOffThumb">@color/vivid_switch_off_thumb</item>
         <item name="rsTabText">@color/vivid_tab_text</item>
         <item name="rsEntryDisabled">@color/vivid_entry_disabled</item>
-        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
         <item name="colorControlNormal">?attr/colorOnSurface</item>
 
         <item name="android:colorBackground">@color/vivid_background</item>
@@ -147,7 +145,6 @@
         <item name="rsSwitchOffThumb">?attr/colorOnSurfaceVariant</item>
         <item name="rsTabText">?attr/colorOnSurfaceVariant</item>
         <item name="rsEntryDisabled">?attr/colorOnSurfaceVariant</item>
-        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
 
         <item name="android:colorBackground">@color/m3_surface</item>
         <item name="android:windowBackground">@color/m3_surface</item>
@@ -164,22 +161,6 @@
     <style name="ShapeAppearanceOverlay.RadioScheduler.Tab" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">23dp</item>
-    </style>
-
-    <style name="ShapeAppearanceOverlay.RadioScheduler.Fab" parent="">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">24dp</item>
-    </style>
-
-    <!-- Overflow menu lives inside a soft circular button. -->
-    <style name="Widget.RadioScheduler.OverflowButton" parent="Widget.AppCompat.ActionButton.Overflow">
-        <item name="android:background">@drawable/bg_circle_button</item>
-        <item name="android:src">@drawable/ic_overflow</item>
-        <item name="android:padding">10dp</item>
-        <item name="android:minWidth">44dp</item>
-        <item name="android:maxWidth">44dp</item>
-        <item name="android:minHeight">44dp</item>
-        <item name="android:maxHeight">44dp</item>
     </style>
 
     <!-- Day pills in the Add time dialog: seven equal blocks, black (or lime) when
@@ -387,12 +368,6 @@
         <item name="android:paddingBottom">8dp</item>
     </style>
 
-    <style name="TextAppearance.RadioScheduler.Fab" parent="">
-        <item name="android:textSize">18sp</item>
-        <item name="android:fontFamily">@font/outfit_bold</item>
-        <item name="android:letterSpacing">0</item>
-    </style>
-
     <style name="TextAppearance.RadioScheduler.TimerButton" parent="">
         <item name="android:textSize">18sp</item>
         <item name="android:fontFamily">@font/outfit_bold</item>
@@ -437,7 +412,6 @@
         <item name="rsSwitchOffThumb">@color/plum_switch_off_thumb</item>
         <item name="rsTabText">@color/plum_tab_text</item>
         <item name="rsEntryDisabled">@color/plum_entry_disabled</item>
-        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
         <item name="colorControlNormal">?attr/colorOnSurface</item>
 
         <item name="android:colorBackground">@color/plum_background</item>

@@ -19,7 +19,21 @@
             app:contentInsetEnd="14dp"
             app:contentInsetStart="24dp"
             app:title="@string/app_name"
-            app:titleTextAppearance="@style/Text.RadioScheduler.AppBar" />
+            app:titleTextAppearance="@style/Text.RadioScheduler.AppBar">
+
+            <!-- Add time lives in the toolbar now, in the same soft circle the menu used. -->
+            <ImageButton
+                android:id="@+id/addButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_circle_button"
+                android:contentDescription="@string/control_add"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_add" />
+        </com.google.android.material.appbar.MaterialToolbar>
 
         <!-- Everything below the toolbar scrolls as one sheet: timer card, tabs and times. -->
         <androidx.core.widget.NestedScrollView
