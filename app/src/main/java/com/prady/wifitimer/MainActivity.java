@@ -452,7 +452,8 @@ public class MainActivity extends ThemedActivity {
             runInBackground(() -> Automation.reschedule(getApplicationContext()));
         });
 
-        row.setOnClickListener(view -> openEventDialog(radio, event));
+        // Editing one entry edits only that action: no Leave column for the others.
+        row.setOnClickListener(view -> openEventDialog(radio, event, true));
         // Pressing an entry gives a small squeeze; scrolling cancels it cleanly.
         PressScale.attach(row, 0.985f);
         return row;
@@ -506,7 +507,10 @@ public class MainActivity extends ThemedActivity {
             TextView label = row.findViewById(R.id.actionRadioLabel);
             RadioGroup group = row.findViewById(R.id.actionState);
             label.setText(radio.labelRes);
-            if (single) row.findViewById(R.id.actionLeave).setVisibility(View.GONE);
+            if (single) {
+                View leave = row.findViewById(R.id.actionLeave);
+                ((ViewGroup) leave.getParent()).removeView(leave);
+            }
 
             if (editing && radio == existing.radio) {
                 group.check(existing.on ? R.id.actionOn : R.id.actionOff);
