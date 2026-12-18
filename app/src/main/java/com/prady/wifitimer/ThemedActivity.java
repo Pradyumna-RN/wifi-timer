@@ -1,9 +1,11 @@
 package com.prady.wifitimer;
 
+import android.graphics.ColorMatrix;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 
 import androidx.annotation.Nullable;
@@ -32,11 +34,44 @@ public abstract class ThemedActivity extends AppCompatActivity {
         styleSystemBars();
     }
 
+    @Override
+    public void setContentView(int layoutResID) {
+        super.setContentView(layoutResID);
+        wrapContent();
+    }
+
+    @Override
+    public void setContentView(View view) {
+        super.setContentView(view);
+        wrapContent();
+    }
+
+    /**
+     * With a custom hex palette the whole content is drawn through one colour
+     * matrix, so every screen and dialog follows the same transform.
+     */
+    private void wrapContent() {
+        ColorMatrix matrix = CustomColors.matrix(this);
+        if (matrix == null) return;
+        ViewGroup content = findViewById(android.R.id.content);
+        if (content == null || content.getChildCount() != 1) return;
+        View child = content.getChildAt(0);
+        if (child instanceof PaletteLayout) return;
+        ViewGroup.LayoutParams lp = child.getLayoutParams();
+        content.removeViewAt(0);
+        PaletteLayout wrapper = new PaletteLayout(this);
+        wrapper.setColorMatrix(matrix);
+        wrapper.addView(child, lp);
+        content.addView(wrapper, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
     private void styleSystemBars() {
         int surface = 0;
         try {
             // The app's own background, not a card colour: bars must blend with the screen.
-            surface = MaterialColors.getColor(this, android.R.attr.colorBackground, 0);
+            surface = CustomColors.enabled(this) ? CustomColors.bg(this)
+                    : MaterialColors.getColor(this, android.R.attr.colorBackground, 0);
             if (surface == 0) {
                 surface = MaterialColors.getColor(this,
                         com.google.android.material.R.attr.colorSurface, 0);

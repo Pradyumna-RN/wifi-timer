@@ -2,13 +2,19 @@ package com.prady.wifitimer;
 
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -32,6 +38,7 @@ public class SettingsActivity extends ThemedActivity {
     private TextView colorsSub;
     private TextView dialSub;
     private boolean bindingUi;
+    private String currentPalette;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,11 +79,16 @@ public class SettingsActivity extends ThemedActivity {
         PressScale.attach(colorsRow, 0.985f);
         PressScale.attach(dialRow, 0.985f);
         PressScale.attach(accessRow, 0.985f);
+        currentPalette = CustomColors.signature(this);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        if (!currentPalette.equals(CustomColors.signature(this))) {
+            recreate();
+            return;
+        }
         updateAutomationLabel();
         refreshLastRun();
         updateThemeLabel();
@@ -120,7 +132,38 @@ public class SettingsActivity extends ThemedActivity {
             input.setInputType(InputType.TYPE_CLASS_TEXT
                     | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
             inputs[i] = input;
-            list.addView(input);
+
+            // Live colour preview next to the hex field.
+            final View swatch = new View(this);
+            final GradientDrawable swatchBg = new GradientDrawable();
+            swatchBg.setCornerRadius(8 * density);
+            swatch.setBackground(swatchBg);
+            updateSwatch(swatchBg, input.getText().toString());
+            input.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                    updateSwatch(swatchBg, s.toString());
+                }
+            });
+
+            LinearLayout fieldRow = new LinearLayout(this);
+            fieldRow.setOrientation(LinearLayout.HORIZONTAL);
+            fieldRow.setGravity(Gravity.CENTER_VERTICAL);
+            fieldRow.addView(input, new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            LinearLayout.LayoutParams swatchParams = new LinearLayout.LayoutParams(
+                    (int) (32 * density), (int) (32 * density));
+            swatchParams.setMarginStart((int) (10 * density));
+            fieldRow.addView(swatch, swatchParams);
+            list.addView(fieldRow);
         }
 
         final androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)
@@ -148,6 +191,19 @@ public class SettingsActivity extends ThemedActivity {
                     dialog.dismiss();
                 }));
         dialog.show();
+        CustomColors.wrapDialog(dialog);
+    }
+
+    private void updateSwatch(GradientDrawable swatch, String hex) {
+        Integer color = CustomColors.parseHex(hex);
+        float density = getResources().getDisplayMetrics().density;
+        if (color == null) {
+            swatch.setColor(0x22FFFFFF);
+            swatch.setStroke((int) (1.5f * density), 0xFF8A8A94);
+        } else {
+            swatch.setColor(color);
+            swatch.setStroke(0, 0);
+        }
     }
 
     private void updateDialLabel() {
@@ -161,7 +217,7 @@ public class SettingsActivity extends ThemedActivity {
         input.setText(String.valueOf(store.dialMaxMinutes()));
         input.setSelectAllOnFocus(true);
         int pad = (int) (24 * getResources().getDisplayMetrics().density);
-        new MaterialAlertDialogBuilder(this)
+        AlertDialog maxDialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.settings_dial_max)
                 .setMessage(R.string.settings_dial_max_hint)
                 .setView(input, pad, 0, pad, 0)
@@ -175,6 +231,7 @@ public class SettingsActivity extends ThemedActivity {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        CustomColors.wrapDialog(maxDialog);
     }
 
     @Override
@@ -199,11 +256,14 @@ public class SettingsActivity extends ThemedActivity {
         if (text.isEmpty()) {
             lastRun.setOnClickListener(null);
         } else {
-            lastRun.setOnClickListener(view -> new MaterialAlertDialogBuilder(this)
-                    .setTitle(R.string.last_run_title)
-                    .setMessage(text)
-                    .setPositiveButton(android.R.string.ok, null)
-                    .show());
+            lastRun.setOnClickListener(view -> {
+                AlertDialog runDialog = new MaterialAlertDialogBuilder(this)
+                        .setTitle(R.string.last_run_title)
+                        .setMessage(text)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+                CustomColors.wrapDialog(runDialog);
+            });
         }
     }
 
@@ -228,7 +288,7 @@ public class SettingsActivity extends ThemedActivity {
         for (int i = 0; i < values.length; i++) {
             if (values[i].equals(current)) checked = i;
         }
-        new MaterialAlertDialogBuilder(this)
+        AlertDialog themeDialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.menu_theme)
                 .setSingleChoiceItems(R.array.theme_names, checked, (dialog, which) -> {
                     dialog.dismiss();
@@ -238,5 +298,6 @@ public class SettingsActivity extends ThemedActivity {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        CustomColors.wrapDialog(themeDialog);
     }
 }
