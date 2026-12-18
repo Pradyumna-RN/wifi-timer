@@ -130,6 +130,14 @@
     <string name="schedule_time">Time</string>
     <string name="schedule_time_summary">%1$s · At %2$s</string>
     <string name="save">Save</string>
+    <string name="reset">Reset</string>
+    <string name="settings_custom_colors">Custom colors</string>
+    <string name="settings_custom_colors_summary">%1$s · %2$s · %3$s · %4$s</string>
+    <string name="custom_color_bg">Background</string>
+    <string name="custom_color_ink">Text / ink</string>
+    <string name="custom_color_card">Timer card</string>
+    <string name="custom_color_accent">Accent</string>
+    <string name="custom_color_invalid">Enter colours as #RRGGBB</string>
     <string name="delete">Delete</string>
     <string name="delete_confirm">Delete this schedule?</string>
     <string name="cancel">Cancel</string>

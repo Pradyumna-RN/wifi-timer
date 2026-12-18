@@ -2,6 +2,11 @@ package com.prady.wifitimer;
 
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -10,6 +15,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.NumberPicker;
@@ -66,6 +72,10 @@ public class MainActivity extends ThemedActivity {
 
     private ScheduleStore store;
 
+    private MaterialToolbar toolbar;
+    private View addButton;
+    private MaterialCardView timerCard;
+    private TextView timerTitle;
     private View statusCard;
     private TextView statusTitle;
     private TextView statusSub;
@@ -86,6 +96,18 @@ public class MainActivity extends ThemedActivity {
     private int pendingStartMinutes = -1;
     private boolean timerSetupFlow;
     private String currentTheme;
+    private String currentPalette;
+
+    // User hex palette (Vivid-style theme only), applied view by view.
+    private boolean custom;
+    private int cBg;
+    private int cInk;
+    private int cCard;
+    private int cAccent;
+    private int cSoft;
+    private int cQuiet;
+    private int cOutline;
+    private int selectedTab;
 
     private final Runnable countdownTick = new Runnable() {
         @Override
@@ -103,9 +125,9 @@ public class MainActivity extends ThemedActivity {
         setContentView(R.layout.activity_main);
         currentTheme = ThemeManager.current(this);
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        View addButton = findViewById(R.id.addButton);
+        addButton = findViewById(R.id.addButton);
         addButton.setOnClickListener(view -> openEventDialog(Radio.values()[currentTab], null));
         PressScale.attach(addButton, 0.92f);
         bindTitleMenu(toolbar);
@@ -121,6 +143,8 @@ public class MainActivity extends ThemedActivity {
         timerTargets = findViewById(R.id.timerTargets);
         timerButtons = findViewById(R.id.timerButtons);
         timerDial = findViewById(R.id.timerDial);
+        timerCard = findViewById(R.id.timerCard);
+        timerTitle = findViewById(R.id.timerTitle);
         actionPager = findViewById(R.id.actionPager);
         if (savedInstanceState != null) currentTab = savedInstanceState.getInt("tab", 0);
 
@@ -160,6 +184,8 @@ public class MainActivity extends ThemedActivity {
         actionPager.setCurrentItem(currentTab, false);
         styleTabs(currentTab);
         actionPager.post(this::fitPagerHeight);
+        applyCustomColors();
+        currentPalette = paletteSignature();
 
         if (getIntent() != null && ACTION_TILE_PREFS.equals(getIntent().getAction())) {
             openTimerSetup();
@@ -230,22 +256,111 @@ public class MainActivity extends ThemedActivity {
 
     /** Pill highlight and label colours for the active tab. */
     private void styleTabs(int selected) {
-        int selectedColor = color(com.google.android.material.R.attr.colorOnPrimary);
-        int normalColor = MaterialColors.getColor(findViewById(R.id.actionTabs), R.attr.rsTabText);
+        selectedTab = selected;
+        int selectedColor;
+        int normalColor;
+        if (custom) {
+            selectedColor = contrastOn(cInk);
+            normalColor = cQuiet;
+        } else {
+            selectedColor = color(com.google.android.material.R.attr.colorOnPrimary);
+            normalColor = MaterialColors.getColor(findViewById(R.id.actionTabs), R.attr.rsTabText);
+        }
         for (int i = 0; i < tabViews.size(); i++) {
             TextView label = tabViews.get(i);
             boolean isSelected = i == selected;
-            label.setBackgroundResource(isSelected ? R.drawable.bg_tab_indicator : R.drawable.bg_tab_unselected);
+            if (custom) {
+                label.setBackground(isSelected ? shape(cInk, 23f) : shape(cSoft, 23f));
+            } else {
+                label.setBackgroundResource(isSelected
+                        ? R.drawable.bg_tab_indicator : R.drawable.bg_tab_unselected);
+            }
             label.setTextColor(isSelected ? selectedColor : normalColor);
             label.setSelected(isSelected);
         }
+    }
+
+    // ------------------------------------------------------- custom palette
+
+    /** Repaints the home screen with the user's four hex colours when set. */
+    private void applyCustomColors() {
+        custom = CustomColors.enabled(this);
+        if (!custom) return;
+        cBg = CustomColors.bg(this);
+        cInk = CustomColors.ink(this);
+        cCard = CustomColors.card(this);
+        cAccent = CustomColors.accent(this);
+        cSoft = CustomColors.blend(cBg, cInk, 0.10f);
+        cQuiet = CustomColors.blend(cBg, cInk, 0.62f);
+        cOutline = CustomColors.blend(cBg, cInk, 0.22f);
+
+        getWindow().setStatusBarColor(cBg);
+        getWindow().setNavigationBarColor(cBg);
+        getWindow().setBackgroundDrawable(new ColorDrawable(cBg));
+        findViewById(R.id.mainRoot).setBackgroundColor(cBg);
+
+        toolbar.setBackgroundColor(cBg);
+        toolbar.setTitleTextColor(cInk);
+        addButton.setBackground(circle(cSoft));
+        ((ImageButton) addButton).setImageTintList(ColorStateList.valueOf(cInk));
+
+        timerCard.setCardBackgroundColor(cCard);
+        timerTitle.setTextColor(cInk);
+        timerTargets.setTextColor(cInk);
+        timerTargets.setRippleColor(ColorStateList.valueOf(cInk));
+        timerSub.setTextColor(cInk);
+        timerDial.setPalette(cCard, cInk);
+
+        timerStart.setBackgroundTintList(ColorStateList.valueOf(cInk));
+        timerStart.setTextColor(cCard);
+        timerStart.setIconTint(ColorStateList.valueOf(cCard));
+        timerStart.setRippleColor(ColorStateList.valueOf(cCard));
+        timerCancel.setTextColor(cInk);
+        timerCancel.setRippleColor(ColorStateList.valueOf(cInk));
+
+        ((MaterialCardView) statusCard).setCardBackgroundColor(cSoft);
+        statusTitle.setTextColor(cInk);
+        statusSub.setTextColor(cInk);
+        MaterialButton statusAction = findViewById(R.id.statusAction);
+        statusAction.setBackgroundTintList(ColorStateList.valueOf(cAccent));
+        statusAction.setTextColor(contrastOn(cAccent));
+
+        styleTabs(selectedTab);
+    }
+
+    private String paletteSignature() {
+        if (!CustomColors.enabled(this)) return "";
+        return CustomColors.bg(this) + ":" + CustomColors.ink(this) + ":"
+                + CustomColors.card(this) + ":" + CustomColors.accent(this);
+    }
+
+    private Drawable shape(int color, float radiusDp) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setColor(color);
+        drawable.setCornerRadius(radiusDp * getResources().getDisplayMetrics().density);
+        return drawable;
+    }
+
+    private Drawable circle(int color) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setShape(GradientDrawable.OVAL);
+        drawable.setColor(color);
+        return drawable;
+    }
+
+    /** Ink or white, whichever reads on top of a given colour. */
+    private static int contrastOn(int color) {
+        double luminance = 0.299 * Color.red(color)
+                + 0.587 * Color.green(color) + 0.114 * Color.blue(color);
+        return luminance > 150 ? 0xFF0C0C0E : 0xFFFFFFFF;
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         // The theme can be changed in Settings; pick it up when coming back.
-        if (!currentTheme.equals(ThemeManager.current(this))) {
+        if (!currentTheme.equals(ThemeManager.current(this))
+                || !currentPalette.equals(paletteSignature())) {
             recreate();
             return;
         }
@@ -316,19 +431,25 @@ public class MainActivity extends ThemedActivity {
         if (page == null) return;
         // Soft grey pill with plain ink; the pill colour comes from bg_pill.
         TextView pill = page.findViewById(R.id.pageState);
+        int textColor = custom ? cInk
+                : color(com.google.android.material.R.attr.colorOnSurface);
         if (radio.needsShellAccess() && mode == Backend.Mode.NONE) {
             pill.setText(R.string.page_state_needs_access);
-            pill.setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant));
-            return;
-        }
-        Boolean on = liveStates.get(radio);
-        if (on == null) {
-            pill.setText(R.string.page_state_unknown);
-            pill.setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant));
+            if (!custom) {
+                textColor = color(com.google.android.material.R.attr.colorOnSurfaceVariant);
+            }
         } else {
-            pill.setText(on ? R.string.state_on : R.string.state_off);
-            pill.setTextColor(color(com.google.android.material.R.attr.colorOnSurface));
+            Boolean on = liveStates.get(radio);
+            if (on == null) {
+                pill.setText(R.string.page_state_unknown);
+                if (!custom) {
+                    textColor = color(com.google.android.material.R.attr.colorOnSurfaceVariant);
+                }
+            } else {
+                pill.setText(on ? R.string.state_on : R.string.state_off);
+            }
         }
+        pill.setTextColor(textColor);
     }
 
     private int color(int attr) {
@@ -398,6 +519,18 @@ public class MainActivity extends ThemedActivity {
         emptyText.setText(R.string.control_empty);
         entries.removeAllViews();
 
+        if (custom) {
+            icon.setBackground(circle(cAccent));
+            icon.setImageTintList(ColorStateList.valueOf(contrastOn(cAccent)));
+            title.setTextColor(cInk);
+            summary.setTextColor(cQuiet);
+            emptyIcon.setBackground(circle(cAccent));
+            emptyIcon.setImageTintList(ColorStateList.valueOf(contrastOn(cAccent)));
+            ((TextView) page.findViewById(R.id.actionEmptyTitle)).setTextColor(cInk);
+            emptyText.setTextColor(cQuiet);
+            page.findViewById(R.id.pageState).setBackground(shape(cSoft, 17f));
+        }
+
         List<RadioEvent> events = new ArrayList<>(store.events(radio));
         events.sort((first, second) -> {
             int byTime = Integer.compare(first.minuteOfDay, second.minuteOfDay);
@@ -445,14 +578,14 @@ public class MainActivity extends ThemedActivity {
                 TimeUtil.daysSummary(event.daysMask),
                 getString(event.on ? R.string.action_on : R.string.action_off)));
         toggle.setChecked(event.enabled);
-        dimEntry(time, period, sub, event.enabled);
+        styleEntry(row, time, period, sub, toggle, event.enabled);
 
         toggle.setOnCheckedChangeListener((button, checked) -> {
             event.enabled = checked;
             if (checked) event.since = System.currentTimeMillis();
             store.saveEvent(event);
             store.setLastApplied(System.currentTimeMillis());
-            dimEntry(time, period, sub, checked);
+            styleEntry(row, time, period, sub, toggle, checked);
             runInBackground(() -> Automation.reschedule(getApplicationContext()));
         });
 
@@ -461,6 +594,21 @@ public class MainActivity extends ThemedActivity {
         // Pressing an entry gives a small squeeze; scrolling cancels it cleanly.
         PressScale.attach(row, 0.985f);
         return row;
+    }
+
+    private void styleEntry(View row, TextView time, TextView period, TextView sub,
+                            PillSwitch toggle, boolean enabled) {
+        if (!custom) {
+            dimEntry(time, period, sub, enabled);
+            return;
+        }
+        MaterialCardView card = (MaterialCardView) row;
+        card.setCardBackgroundColor(cSoft);
+        card.setStrokeColor(cOutline);
+        time.setTextColor(enabled ? cInk : cQuiet);
+        period.setTextColor(cQuiet);
+        sub.setTextColor(cQuiet);
+        toggle.setPalette(cInk, cCard, cInk, cQuiet, cOutline);
     }
 
     /** Disabled entries drop to the mockup's cool grey while the switch stays crisp. */

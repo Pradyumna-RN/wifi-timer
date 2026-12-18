@@ -48,6 +48,11 @@ public class ScheduleStore {
         return instance;
     }
 
+    /** Shared preferences backing this store (used by the custom colour panel). */
+    public static SharedPreferences rawPrefs(Context context) {
+        return get(context).prefs;
+    }
+
     // --------------------------------------------------------------- events
 
     /** Every per-control time event. */

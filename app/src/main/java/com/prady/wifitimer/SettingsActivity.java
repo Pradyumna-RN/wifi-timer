@@ -1,11 +1,14 @@
 package com.prady.wifitimer;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -26,6 +29,7 @@ public class SettingsActivity extends ThemedActivity {
     private TextView automationSub;
     private TextView lastRun;
     private TextView themeSub;
+    private TextView colorsSub;
     private TextView dialSub;
     private boolean bindingUi;
 
@@ -43,6 +47,7 @@ public class SettingsActivity extends ThemedActivity {
         automationSub = findViewById(R.id.automationSub);
         lastRun = findViewById(R.id.lastRun);
         themeSub = findViewById(R.id.themeSub);
+        colorsSub = findViewById(R.id.colorsSub);
         dialSub = findViewById(R.id.dialSub);
 
         automationSwitch.setOnCheckedChangeListener((button, checked) -> {
@@ -55,13 +60,16 @@ public class SettingsActivity extends ThemedActivity {
         });
 
         View themeRow = findViewById(R.id.themeRow);
+        View colorsRow = findViewById(R.id.colorsRow);
         View dialRow = findViewById(R.id.dialRow);
         View accessRow = findViewById(R.id.accessRow);
         themeRow.setOnClickListener(view -> chooseTheme());
+        colorsRow.setOnClickListener(view -> showColorPanel());
         dialRow.setOnClickListener(view -> chooseDialMax());
         accessRow.setOnClickListener(view ->
                 startActivity(new Intent(this, SetupActivity.class)));
         PressScale.attach(themeRow, 0.985f);
+        PressScale.attach(colorsRow, 0.985f);
         PressScale.attach(dialRow, 0.985f);
         PressScale.attach(accessRow, 0.985f);
     }
@@ -72,7 +80,74 @@ public class SettingsActivity extends ThemedActivity {
         updateAutomationLabel();
         refreshLastRun();
         updateThemeLabel();
+        updateColorsLabel();
         updateDialLabel();
+    }
+
+    private void updateColorsLabel() {
+        colorsSub.setText(getString(R.string.settings_custom_colors_summary,
+                CustomColors.get(this, CustomColors.KEY_BG, "#0C0C0E"),
+                CustomColors.get(this, CustomColors.KEY_INK, "#FFFFFF"),
+                CustomColors.get(this, CustomColors.KEY_CARD, "#D4FF4F"),
+                CustomColors.get(this, CustomColors.KEY_ACCENT, "#FF5A36")));
+    }
+
+    /** Four hex fields; applied to the home screen as soon as they are saved. */
+    private void showColorPanel() {
+        float density = getResources().getDisplayMetrics().density;
+        int pad = (int) (24 * density);
+
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(pad, 0, pad, 0);
+
+        String[] keys = {CustomColors.KEY_BG, CustomColors.KEY_INK,
+                CustomColors.KEY_CARD, CustomColors.KEY_ACCENT};
+        String[] defaults = {"#0C0C0E", "#FFFFFF", "#D4FF4F", "#FF5A36"};
+        int[] labels = {R.string.custom_color_bg, R.string.custom_color_ink,
+                R.string.custom_color_card, R.string.custom_color_accent};
+        final EditText[] inputs = new EditText[keys.length];
+        for (int i = 0; i < keys.length; i++) {
+            TextView label = new TextView(this);
+            label.setText(labels[i]);
+            label.setTextAppearance(R.style.Text_RadioScheduler_Section);
+            label.setPadding(0, (int) (10 * density), 0, 0);
+            list.addView(label);
+
+            EditText input = new EditText(this);
+            input.setText(CustomColors.get(this, keys[i], defaults[i]));
+            input.setHint("#RRGGBB");
+            input.setInputType(InputType.TYPE_CLASS_TEXT
+                    | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
+            inputs[i] = input;
+            list.addView(input);
+        }
+
+        final androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_custom_colors)
+                .setView(list)
+                .setPositiveButton(R.string.save, null)
+                .setNegativeButton(R.string.cancel, null)
+                .setNeutralButton(R.string.reset, (reset, which) -> {
+                    CustomColors.clear(this);
+                    for (int i = 0; i < inputs.length; i++) {
+                        inputs[i].setText(defaults[i]);
+                    }
+                    updateColorsLabel();
+                })
+                .create();
+        dialog.setOnShowListener(shown ->
+                dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(view -> {
+                    if (!CustomColors.save(this,
+                            inputs[0].getText().toString(), inputs[1].getText().toString(),
+                            inputs[2].getText().toString(), inputs[3].getText().toString())) {
+                        Toast.makeText(this, R.string.custom_color_invalid, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    updateColorsLabel();
+                    dialog.dismiss();
+                }));
+        dialog.show();
     }
 
     private void updateDialLabel() {

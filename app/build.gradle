@@ -13,8 +13,8 @@ android {
         // Wi-Fi/Bluetooth through the framework APIs, and < 31 to use exact alarms
         // without extra permissions. Everything else goes through root/Shizuku.
         targetSdk 28
-        versionCode 38
-        versionName "3.29"
+        versionCode 39
+        versionName "3.30"
     }
 
     signingConfigs {

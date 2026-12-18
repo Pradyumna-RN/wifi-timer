@@ -33,11 +33,11 @@ public class PillSwitch extends View {
     private final RectF track = new RectF();
     private final Path checkPath = new Path();
 
-    private final int trackOn;
-    private final int thumbOn;
-    private final int checkOn;
-    private final int offThumb;
-    private final int offOutline;
+    private int trackOn;
+    private int thumbOn;
+    private int checkOn;
+    private int offThumb;
+    private int offOutline;
 
     private boolean checked;
     private float progress;
@@ -69,6 +69,16 @@ public class PillSwitch extends View {
 
     public boolean isChecked() {
         return checked;
+    }
+
+    /** Re-colours the switch for the custom palette. */
+    public void setPalette(int track, int thumb, int check, int off, int outline) {
+        trackOn = track;
+        thumbOn = thumb;
+        checkOn = check;
+        offThumb = off;
+        offOutline = outline;
+        invalidate();
     }
 
     /** Updates the visual state without firing the listener (used when binding rows). */

@@ -61,11 +61,11 @@ public class CircularTimerView extends View {
     private final RectF mainTextHit = new RectF();
     private final Rect textBounds = new Rect();
 
-    private final int trackColor;
-    private final int arcColor;
-    private final int thumbCenterColor;
-    private final int valueColor;
-    private final int unitColor;
+    private int trackColor;
+    private int arcColor;
+    private int thumbCenterColor;
+    private int valueColor;
+    private int unitColor;
     private final Typeface displayTypeface;
     private final Typeface unitTypeface;
 
@@ -125,6 +125,16 @@ public class CircularTimerView extends View {
 
     public void setListener(Listener listener) {
         this.listener = listener;
+    }
+
+    /** Re-colours the dial for a user-supplied card/ink pair. */
+    public void setPalette(int card, int ink) {
+        trackColor = ColorUtils.blendARGB(card, ink, 0.114f);
+        arcColor = ink;
+        thumbCenterColor = card;
+        valueColor = ink;
+        unitColor = ink;
+        invalidate();
     }
 
     /** Called when the big number in the middle is tapped (opens the custom duration). */
