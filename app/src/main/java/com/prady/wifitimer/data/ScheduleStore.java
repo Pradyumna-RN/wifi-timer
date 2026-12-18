@@ -88,6 +88,16 @@ public class ScheduleStore {
         return null;
     }
 
+    /** True when this control already has an entry with the same time, days and action. */
+    public boolean hasEvent(Radio radio, int minuteOfDay, int daysMask, boolean on) {
+        for (RadioEvent event : events(radio)) {
+            if (event.minuteOfDay == minuteOfDay && event.daysMask == daysMask && event.on == on) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void saveEvent(RadioEvent event) {
         List<RadioEvent> list = events();
         // One radio cannot hold two different actions at the same minute of day:

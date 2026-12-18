@@ -168,7 +168,7 @@
     <string name="setup_media_access_on">Media control allowed</string>
     <string name="setup_qs_tile">Add Sleep timer tile</string>
     <string name="qs_tile_hint">Open Quick Settings, tap the pencil, then drag in the Sleep timer tile.</string>
-    <string name="duplicate">Duplicate</string>
+    <string name="duplicate_discarded">Duplicate discarded</string>
     <string name="setup_detail_root">su is available. Schedules apply automatically, including after a reboot.</string>
     <string name="setup_detail_shizuku">Shizuku is running. Schedules work until the phone reboots; then start Shizuku again.</string>
     <string name="setup_detail_none">No privileged access. Wi-Fi and Bluetooth can still be switched on Android 12 or older; mobile data and location need root or Shizuku.</string>

@@ -492,9 +492,6 @@ public class MainActivity extends ThemedActivity {
 
         // Editing one entry edits only that action: no Leave column for the others.
         row.setOnClickListener(view -> openEventDialog(radio, event, true));
-        View duplicate = row.findViewById(R.id.entryDuplicate);
-        duplicate.setOnClickListener(view -> openEventDialog(radio, null, true, event));
-        PressScale.attach(duplicate, 0.9f);
         // Pressing an entry gives a small squeeze; scrolling cancels it cleanly.
         PressScale.attach(row, 0.985f);
         return row;
@@ -535,7 +532,7 @@ public class MainActivity extends ThemedActivity {
      * so each appears separately in its own tab's list.
      */
     private void openEventDialog(final Radio currentRadio, final RadioEvent existing) {
-        openEventDialog(currentRadio, existing, false, null);
+        openEventDialog(currentRadio, existing, false);
     }
 
     /**
@@ -544,14 +541,8 @@ public class MainActivity extends ThemedActivity {
      */
     private void openEventDialog(final Radio currentRadio, final RadioEvent existing,
                                  final boolean single) {
-        openEventDialog(currentRadio, existing, single, null);
-    }
-
-    /** @param template prefills a new entry (the duplicate action); it is never modified. */
-    private void openEventDialog(final Radio currentRadio, final RadioEvent existing,
-                                 final boolean single, final RadioEvent template) {
         final boolean editing = existing != null;
-        final RadioEvent seed = editing ? existing : template;
+        final RadioEvent seed = existing;
         View view = getLayoutInflater().inflate(R.layout.dialog_radio_timer, null);
         MaterialButton timeButton = view.findViewById(R.id.timerTimeButton);
         LinearLayout actions = view.findViewById(R.id.timerActions);
@@ -577,7 +568,7 @@ public class MainActivity extends ThemedActivity {
             if (editing && radio == existing.radio) {
                 group.check(existing.on ? R.id.actionOn : R.id.actionOff);
             } else if (!editing && radio == currentRadio) {
-                group.check(template != null && !template.on ? R.id.actionOff : R.id.actionOn);
+                group.check(R.id.actionOn);
             } else {
                 group.check(R.id.actionLeave);
             }
@@ -663,15 +654,25 @@ public class MainActivity extends ThemedActivity {
                             store.saveEvent(existing);
                         }
                     }
+                    boolean discarded = false;
                     for (Map.Entry<Radio, Integer> entry : chosen.entrySet()) {
+                        boolean on = entry.getValue() == 1;
+                        // Same time, days and action as an existing entry: drop the copy.
+                        if (store.hasEvent(entry.getKey(), picked[0], daysMask, on)) {
+                            discarded = true;
+                            continue;
+                        }
                         RadioEvent event = new RadioEvent();
                         event.radio = entry.getKey();
-                        event.on = entry.getValue() == 1;
+                        event.on = on;
                         event.minuteOfDay = picked[0];
                         event.daysMask = daysMask;
                         event.enabled = true;
                         event.since = now;
                         store.saveEvent(event);
+                    }
+                    if (discarded) {
+                        Toast.makeText(this, R.string.duplicate_discarded, Toast.LENGTH_SHORT).show();
                     }
                     store.setLastApplied(now);
                     dialog.dismiss();
