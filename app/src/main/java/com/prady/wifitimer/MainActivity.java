@@ -54,6 +54,12 @@ public class MainActivity extends ThemedActivity {
     private static final String ACTION_TILE_PREFS =
             "android.service.quicksettings.action.QS_TILE_PREFERENCES";
 
+    private static final int[] DAY_NAME_RES = {
+            R.string.day_name_mon, R.string.day_name_tue, R.string.day_name_wed,
+            R.string.day_name_thu, R.string.day_name_fri, R.string.day_name_sat,
+            R.string.day_name_sun
+    };
+
     private static final int[] TAB_LABELS = {
             R.string.tab_wifi, R.string.tab_bluetooth, R.string.tab_data, R.string.tab_location
     };
@@ -453,7 +459,7 @@ public class MainActivity extends ThemedActivity {
             period.setText("");
         }
         sub.setText(getString(R.string.entry_summary,
-                TimeUtil.daysSummary(event.daysMask),
+                daysSummary(event.daysMask),
                 getString(event.on ? R.string.action_on : R.string.action_off)));
         toggle.setChecked(event.enabled);
         dimEntry(time, period, sub, event.enabled);
@@ -472,6 +478,20 @@ public class MainActivity extends ThemedActivity {
         // Pressing an entry gives a small squeeze; scrolling cancels it cleanly.
         PressScale.attach(row, 0.985f);
         return row;
+    }
+
+    /** Localized "Every day" / "Weekdays" / "Mon, Wed" summary for an entry. */
+    private String daysSummary(int mask) {
+        if (mask == TimeUtil.ALL_DAYS) return getString(R.string.days_every);
+        if (mask == TimeUtil.WEEKDAYS) return getString(R.string.days_weekdays);
+        if (mask == TimeUtil.WEEKENDS) return getString(R.string.days_weekends);
+        StringBuilder text = new StringBuilder();
+        for (int i = 0; i < 7; i++) {
+            if ((mask & (1 << i)) == 0) continue;
+            if (text.length() > 0) text.append(", ");
+            text.append(getString(DAY_NAME_RES[i]));
+        }
+        return text.length() == 0 ? getString(R.string.days_none) : text.toString();
     }
 
     /** Disabled entries drop to the mockup's cool grey while the switch stays crisp. */

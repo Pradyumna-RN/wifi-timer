@@ -35,6 +35,14 @@ public final class Automation {
     private Automation() {
     }
 
+    /**
+     * An occurrence is pending only when it is strictly newer than the last
+     * applied moment. An event exactly at the boundary is never replayed.
+     */
+    static boolean pending(long instant, long boundary) {
+        return instant > boundary && instant != Long.MIN_VALUE;
+    }
+
     private static final class Latest {
         final long instant;
         final int state;
@@ -70,7 +78,7 @@ public final class Automation {
 
         for (Radio radio : Radio.values()) {
             Latest latest = latestEvent(store, radio, now);
-            if (latest == null || latest.instant <= boundary) {
+            if (latest == null || !pending(latest.instant, boundary)) {
                 // Nothing new for this control; do not touch it just because a
                 // different control's alarm fired.
                 continue;

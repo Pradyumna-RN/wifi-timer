@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Starter Hindi translation: any string missing here falls back to English. -->
+<resources>
+    <string name="tab_wifi">वाई-फ़ाई</string>
+    <string name="tab_bluetooth">ब्लूटूथ</string>
+    <string name="tab_data">डेटा</string>
+    <string name="tab_location">जीपीएस</string>
+
+    <string name="control_add">समय जोड़ें</string>
+    <string name="control_empty">इस रेडियो को तय समय पर चालू या बंद करने के लिए “समय जोड़ें” दबाएँ।</string>
+    <string name="page_empty_title">कुछ शेड्यूल नहीं</string>
+    <string name="page_summary_none">अभी कोई समय नहीं</string>
+    <string name="page_state_needs_access">एक्सेस चाहिए</string>
+    <string name="action_on">चालू करता है</string>
+    <string name="action_off">बंद करता है</string>
+
+    <string name="event_new">नया समय</string>
+    <string name="event_edit">समय बदलें</string>
+    <string name="timer_time">समय</string>
+    <string name="timer_repeat">किन दिनों पर</string>
+
+    <string name="timer_dial_title">स्लीप टाइमर</string>
+    <string name="timer_start">शुरू</string>
+    <string name="timer_cancel">टाइमर रद्द करें</string>
+    <string name="timer_cancelled">टाइमर रद्द हुआ</string>
+    <string name="timer_custom">अपनी अवधि…</string>
+    <string name="timer_dialog_title">कस्टम टाइमर</string>
+    <string name="timer_invalid">पहले अवधि चुनें</string>
+    <string name="timer_targets_title">टाइमर क्या करे?</string>
+    <string name="timer_hours_suffix">घंटे</string>
+    <string name="timer_minutes_suffix">मिनट</string>
+    <string name="tile_timer">स्लीप टाइमर</string>
+
+    <string name="automation">ऑटोमेशन</string>
+    <string name="automation_on">समय और शेड्यूल लागू हो रहे हैं</string>
+    <string name="automation_off">सारा ऑटोमेशन रुका हुआ है</string>
+
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_automation">ऑटोमेशन</string>
+    <string name="settings_appearance">दिखावट</string>
+    <string name="settings_theme">थीम</string>
+    <string name="settings_access">एक्सेस सेटअप</string>
+
+    <string name="setup">सेट करें</string>
+    <string name="manage">प्रबंधित करें</string>
+    <string name="status_limited">सीमित मोड</string>
+    <string name="setup_title">एक्सेस सेटअप</string>
+
+    <string name="menu_settings">सेटिंग्स</string>
+    <string name="menu_run_now">अभी लागू करें</string>
+
+    <string name="radio_wifi">वाई-फ़ाई</string>
+    <string name="radio_bluetooth">ब्लूटूथ</string>
+    <string name="radio_data">मोबाइल डेटा</string>
+    <string name="radio_location">जीपीएस</string>
+
+    <string name="state_on">चालू</string>
+    <string name="state_off">बंद</string>
+    <string name="state_unknown">अज्ञात</string>
+    <string name="state_needs_access">एक्सेस चाहिए</string>
+
+    <string name="save">सहेजें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="reset">रीसेट</string>
+    <string name="back">वापस</string>
+    <string name="last_run_none">कभी नहीं चला</string>
+
+    <string name="days_every">हर दिन</string>
+    <string name="days_weekdays">कार्यदिवस</string>
+    <string name="days_weekends">सप्ताहांत</string>
+    <string name="days_none">कोई दिन नहीं</string>
+    <string name="day_name_mon">सोम</string>
+    <string name="day_name_tue">मंगल</string>
+    <string name="day_name_wed">बुध</string>
+    <string name="day_name_thu">गुरु</string>
+    <string name="day_name_fri">शुक्र</string>
+    <string name="day_name_sat">शनि</string>
+    <string name="day_name_sun">रवि</string>
+</resources>

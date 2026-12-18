@@ -13,8 +13,8 @@ android {
         // Wi-Fi/Bluetooth through the framework APIs, and < 31 to use exact alarms
         // without extra permissions. Everything else goes through root/Shizuku.
         targetSdk 28
-        versionCode 40
-        versionName "3.31"
+        versionCode 41
+        versionName "3.32"
     }
 
     signingConfigs {
@@ -42,6 +42,12 @@ android {
         abortOnError false
         checkReleaseBuilds false
     }
+
+    testOptions {
+        // These tests exercise pure Java classes (TimeUtil, RadioEvent and the
+        // boundary rule) without booting Android.
+        unitTests.returnDefaultValues = true
+    }
 }
 
 dependencies {
@@ -51,6 +57,8 @@ dependencies {
     implementation 'dev.rikka.shizuku:api:13.1.5'
     implementation 'dev.rikka.shizuku:aidl:13.1.5'
     implementation 'dev.rikka.shizuku:provider:13.1.5'
+
+    testImplementation 'junit:junit:4.13.2'
 }
 
 

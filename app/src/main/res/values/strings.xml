@@ -179,4 +179,16 @@
     <string name="last_run_title">Last scheduled run</string>
     <string name="back">Back</string>
     <string name="nothing_to_do">Nothing to change</string>
+
+    <string name="days_every">Every day</string>
+    <string name="days_weekdays">Weekdays</string>
+    <string name="days_weekends">Weekends</string>
+    <string name="days_none">No days</string>
+    <string name="day_name_mon">Mon</string>
+    <string name="day_name_tue">Tue</string>
+    <string name="day_name_wed">Wed</string>
+    <string name="day_name_thu">Thu</string>
+    <string name="day_name_fri">Fri</string>
+    <string name="day_name_sat">Sat</string>
+    <string name="day_name_sun">Sun</string>
 </resources>

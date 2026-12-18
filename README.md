@@ -2,6 +2,8 @@
 
 <img src="docs/icon.svg" width="88" align="right" alt="Wi-Fi Timer icon" />
 
+[![Android CI](https://github.com/Pradyumna-RN/wifi-timer/actions/workflows/android.yml/badge.svg)](https://github.com/Pradyumna-RN/wifi-timer/actions/workflows/android.yml)
+
 A small Android utility that switches **Wi-Fi, Bluetooth, mobile data and GPS** on a
 timetable — and a **sleep timer** that turns them off after a countdown.
 
@@ -100,6 +102,30 @@ app/src/main/
     ├── values/ + values-night/   themes, colours, strings
     └── drawable/                icons and shapes
 ```
+
+## Tests and CI
+
+```bat
+gradlew.bat test
+```
+
+Unit tests cover `TimeUtil` (day masks, 12-hour formatting), `RadioEvent.nextInstant` /
+`lastInstant` (skipping unselected days, `since` filtering) and the Automation boundary rule
+(an occurrence exactly at the last applied moment is never replayed).
+
+GitHub Actions runs the tests and builds a debug APK on every push and pull request:
+[`.github/workflows/android.yml`](.github/workflows/android.yml).
+
+## Localization
+
+All user-facing text lives in `res/values/strings.xml`. A starter Hindi translation is in
+`res/values-hi/strings.xml` (missing entries fall back to English), and
+`res/xml/locales_config.xml` exposes English and Hindi in Android 13's per-app language
+picker. Add a `values-<code>` folder with translated strings to support another language.
+
+## License
+
+MIT - see [LICENSE](LICENSE).
 
 ## Notes
 

@@ -12,8 +12,6 @@ public final class TimeUtil {
     public static final int WEEKDAYS = 0x1F;
     public static final int WEEKENDS = 0x60;
 
-    private static final String[] SHORT_DAYS =
-            {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
     private static final String CLOCK = "h:mm a";
 
     private TimeUtil() {
@@ -43,17 +41,4 @@ public final class TimeUtil {
         return new SimpleDateFormat("EEE " + CLOCK, Locale.getDefault()).format(new Date(millis));
     }
 
-    public static String daysSummary(int mask) {
-        if (mask == ALL_DAYS) return "Every day";
-        if (mask == WEEKDAYS) return "Weekdays";
-        if (mask == WEEKENDS) return "Weekends";
-        StringBuilder text = new StringBuilder();
-        for (int i = 0; i < 7; i++) {
-            if ((mask & (1 << i)) != 0) {
-                if (text.length() > 0) text.append(", ");
-                text.append(SHORT_DAYS[i]);
-            }
-        }
-        return text.length() == 0 ? "No days" : text.toString();
-    }
 }
