@@ -2,7 +2,6 @@
 
 <img src="docs/icon.svg" width="88" align="right" alt="Wi-Fi Timer icon" />
 
-[![Android CI](https://github.com/Pradyumna-RN/wifi-timer/actions/workflows/android.yml/badge.svg)](https://github.com/Pradyumna-RN/wifi-timer/actions/workflows/android.yml)
 
 A small Android utility that switches **Wi-Fi, Bluetooth, mobile data and GPS** on a
 timetable — and a **sleep timer** that turns them off after a countdown.
@@ -103,7 +102,7 @@ app/src/main/
     └── drawable/                icons and shapes
 ```
 
-## Tests and CI
+## Tests
 
 ```bat
 gradlew.bat test
@@ -112,9 +111,6 @@ gradlew.bat test
 Unit tests cover `TimeUtil` (day masks, 12-hour formatting), `RadioEvent.nextInstant` /
 `lastInstant` (skipping unselected days, `since` filtering) and the Automation boundary rule
 (an occurrence exactly at the last applied moment is never replayed).
-
-GitHub Actions runs the tests and builds a debug APK on every push and pull request:
-[`.github/workflows/android.yml`](.github/workflows/android.yml).
 
 ## Localization
 

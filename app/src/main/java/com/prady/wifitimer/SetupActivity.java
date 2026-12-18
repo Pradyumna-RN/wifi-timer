@@ -45,7 +45,8 @@ public class SetupActivity extends ThemedActivity {
         detailView = findViewById(R.id.currentDetail);
 
         int[] pressables = {R.id.checkAccess, R.id.testRadios, R.id.grantShizuku,
-                R.id.getShizuku, R.id.batteryButton};
+                R.id.getShizuku, R.id.batteryButton, R.id.notifyButton,
+                R.id.exactAlarmButton, R.id.mediaAccess, R.id.tileButton};
         for (int id : pressables) {
             PressScale.attach(findViewById(id), 0.97f);
         }
@@ -54,6 +55,11 @@ public class SetupActivity extends ThemedActivity {
         findViewById(R.id.grantShizuku).setOnClickListener(view -> requestShizuku());
         findViewById(R.id.getShizuku).setOnClickListener(view -> openShizuku());
         findViewById(R.id.batteryButton).setOnClickListener(view -> requestBatteryExemption());
+        findViewById(R.id.notifyButton).setOnClickListener(view -> openNotificationSettings());
+        findViewById(R.id.exactAlarmButton).setOnClickListener(view -> requestExactAlarms());
+        findViewById(R.id.mediaAccess).setOnClickListener(view -> MediaControl.openAccessSettings(this));
+        findViewById(R.id.tileButton).setOnClickListener(view ->
+                Toast.makeText(this, R.string.qs_tile_hint, Toast.LENGTH_LONG).show());
 
         permissionListener = (requestCode, grantResult) -> {
             if (requestCode != Backend.SHIZUKU_REQUEST_CODE) return;
@@ -73,6 +79,41 @@ public class SetupActivity extends ThemedActivity {
     protected void onResume() {
         super.onResume();
         recheck(false);
+        updatePermissionRows();
+    }
+
+    /** Shows the optional permission buttons only while they are actually missing. */
+    private void updatePermissionRows() {
+        findViewById(R.id.notifyButton).setVisibility(
+                MediaControl.notificationsEnabled(this) ? android.view.View.GONE : android.view.View.VISIBLE);
+        boolean exactMissing = false;
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            android.app.AlarmManager alarms = (android.app.AlarmManager)
+                    getSystemService(ALARM_SERVICE);
+            exactMissing = alarms != null && !alarms.canScheduleExactAlarms();
+        }
+        findViewById(R.id.exactAlarmButton).setVisibility(
+                exactMissing ? android.view.View.VISIBLE : android.view.View.GONE);
+        ((android.widget.TextView) findViewById(R.id.mediaAccess)).setText(
+                MediaControl.hasAccess(this) ? R.string.setup_media_access_on
+                        : R.string.setup_media_access);
+    }
+
+    private void openNotificationSettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void requestExactAlarms() {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) return;
+        try {
+            startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                    Uri.parse("package:" + getPackageName())));
+        } catch (Exception ignored) {
+        }
     }
 
     @Override

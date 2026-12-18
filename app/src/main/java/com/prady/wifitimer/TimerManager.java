@@ -186,7 +186,8 @@ public final class TimerManager {
         if (backend.hasShell()) {
             backend.run("input keyevent 127"); // KEYCODE_MEDIA_PAUSE
             backend.run("input keyevent 3");   // KEYCODE_HOME
-        } else {
+        } else if (!MediaControl.pause(app)) {
+            // No shell and no notification access: last resort, the public key API.
             try {
                 AudioManager audio = (AudioManager) app.getSystemService(Context.AUDIO_SERVICE);
                 if (audio != null) {

@@ -43,6 +43,7 @@ import com.prady.wifitimer.widget.PressScale;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -426,9 +427,25 @@ public class MainActivity extends ThemedActivity {
                 ? getString(R.string.page_summary_none)
                 : getResources().getQuantityString(R.plurals.control_count, events.size(), events.size()));
 
-        LayoutInflater inflater = getLayoutInflater();
+        // Group by the day set, keeping groups in the order their first time appears.
+        LinkedHashMap<Integer, List<RadioEvent>> groups = new LinkedHashMap<>();
         for (RadioEvent event : events) {
-            entries.addView(buildEventRow(inflater, entries, event, radio));
+            groups.computeIfAbsent(event.daysMask, key -> new ArrayList<>()).add(event);
+        }
+        LayoutInflater inflater = getLayoutInflater();
+        boolean showHeaders = groups.size() > 1;
+        for (Map.Entry<Integer, List<RadioEvent>> group : groups.entrySet()) {
+            if (showHeaders) {
+                TextView header = new TextView(this);
+                header.setText(daysSummary(group.getKey()));
+                header.setTextAppearance(R.style.Text_RadioScheduler_Section);
+                int pad = (int) (getResources().getDisplayMetrics().density * 4);
+                header.setPadding(pad, pad * 3, 0, pad);
+                entries.addView(header);
+            }
+            for (RadioEvent event : group.getValue()) {
+                entries.addView(buildEventRow(inflater, entries, event, radio));
+            }
         }
         updateStatePill(radio);
     }
@@ -475,6 +492,9 @@ public class MainActivity extends ThemedActivity {
 
         // Editing one entry edits only that action: no Leave column for the others.
         row.setOnClickListener(view -> openEventDialog(radio, event, true));
+        View duplicate = row.findViewById(R.id.entryDuplicate);
+        duplicate.setOnClickListener(view -> openEventDialog(radio, null, true, event));
+        PressScale.attach(duplicate, 0.9f);
         // Pressing an entry gives a small squeeze; scrolling cancels it cleanly.
         PressScale.attach(row, 0.985f);
         return row;
@@ -515,7 +535,7 @@ public class MainActivity extends ThemedActivity {
      * so each appears separately in its own tab's list.
      */
     private void openEventDialog(final Radio currentRadio, final RadioEvent existing) {
-        openEventDialog(currentRadio, existing, false);
+        openEventDialog(currentRadio, existing, false, null);
     }
 
     /**
@@ -524,14 +544,21 @@ public class MainActivity extends ThemedActivity {
      */
     private void openEventDialog(final Radio currentRadio, final RadioEvent existing,
                                  final boolean single) {
+        openEventDialog(currentRadio, existing, single, null);
+    }
+
+    /** @param template prefills a new entry (the duplicate action); it is never modified. */
+    private void openEventDialog(final Radio currentRadio, final RadioEvent existing,
+                                 final boolean single, final RadioEvent template) {
         final boolean editing = existing != null;
+        final RadioEvent seed = editing ? existing : template;
         View view = getLayoutInflater().inflate(R.layout.dialog_radio_timer, null);
         MaterialButton timeButton = view.findViewById(R.id.timerTimeButton);
         LinearLayout actions = view.findViewById(R.id.timerActions);
         PressScale.attach(timeButton, 0.97f);
 
-        final int initialMinute = editing ? existing.minuteOfDay : 23 * 60;
-        final int initialDays = editing ? existing.daysMask : TimeUtil.ALL_DAYS;
+        final int initialMinute = seed != null ? seed.minuteOfDay : 23 * 60;
+        final int initialDays = seed != null ? seed.daysMask : TimeUtil.ALL_DAYS;
         timeButton.setText(TimeUtil.formatTime(initialMinute));
 
         final Radio[] radios = single ? new Radio[]{currentRadio} : Radio.values();
@@ -550,7 +577,7 @@ public class MainActivity extends ThemedActivity {
             if (editing && radio == existing.radio) {
                 group.check(existing.on ? R.id.actionOn : R.id.actionOff);
             } else if (!editing && radio == currentRadio) {
-                group.check(R.id.actionOn);
+                group.check(template != null && !template.on ? R.id.actionOff : R.id.actionOn);
             } else {
                 group.check(R.id.actionLeave);
             }
