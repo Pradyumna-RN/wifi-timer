@@ -29,13 +29,13 @@
     <string name="timer_time">Time</string>
     <string name="timer_repeat">Repeat on</string>
     <string name="remove">Remove</string>
-    <string name="day_mon">Mon</string>
-    <string name="day_tue">Tue</string>
-    <string name="day_wed">Wed</string>
-    <string name="day_thu">Thu</string>
-    <string name="day_fri">Fri</string>
-    <string name="day_sat">Sat</string>
-    <string name="day_sun">Sun</string>
+    <string name="day_mon">M</string>
+    <string name="day_tue">T</string>
+    <string name="day_wed">W</string>
+    <string name="day_thu">T</string>
+    <string name="day_fri">F</string>
+    <string name="day_sat">S</string>
+    <string name="day_sun">S</string>
 
     <string name="timer_dial_title">Sleep timer</string>
     <string name="timer_dial_idle">Timer length: %1$d minutes</string>
