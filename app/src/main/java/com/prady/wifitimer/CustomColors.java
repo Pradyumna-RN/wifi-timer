@@ -15,6 +15,14 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.material.shape.MaterialShapeDrawable;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import com.prady.wifitimer.data.ScheduleStore;
 
 /**
@@ -37,7 +45,127 @@ public final class CustomColors {
     private static final int DEFAULT_CARD = 0xFFD4FF4F;
     private static final int DEFAULT_ACCENT = 0xFFFF5A36;
 
+    /** One saved background / ink / timer-card / accent combination. */
+    public static final class Palette {
+        public final String bg;
+        public final String ink;
+        public final String card;
+        public final String accent;
+        public final boolean permanent;
+        public final String name;
+
+        Palette(String bg, String ink, String card, String accent,
+                boolean permanent, String name) {
+            this.bg = bg;
+            this.ink = ink;
+            this.card = card;
+            this.accent = accent;
+            this.permanent = permanent;
+            this.name = name;
+        }
+    }
+
+    private static final String KEY_PALETTES = "hex_palettes";
+    /** At most ten combinations, built-in ones included; built-ins cannot be deleted. */
+    public static final int MAX_PALETTES = 10;
+    private static final List<Palette> PERMANENT = Arrays.asList(
+            new Palette("#0C0C0E", "#FFFFFF", "#D4FF4F", "#FF5A36", true, "Vivid"),
+            new Palette("#002626", "#EDE7DA", "#95C623", "#E55812", true, "Forest"),
+            new Palette("#1B2021", "#FFD9DA", "#F7567C", "#ED254E", true, "Berry")
+    );
+
     private CustomColors() {
+    }
+
+    public static List<Palette> palettes(Context context) {
+        List<Palette> all = new ArrayList<>(PERMANENT);
+        all.addAll(userPalettes(context));
+        return all;
+    }
+
+    public static int remainingSlots(Context context) {
+        return MAX_PALETTES - PERMANENT.size() - userPalettes(context).size();
+    }
+
+    public static boolean savePalette(Context context, String bg, String ink,
+                                      String card, String accent) {
+        if (remainingSlots(context) <= 0) return false;
+        for (Palette existing : palettes(context)) {
+            if (same(existing, bg, ink, card, accent)) return false;
+        }
+        List<Palette> user = userPalettes(context);
+        user.add(new Palette(bg, ink, card, accent, false, ""));
+        writeUserPalettes(context, user);
+        return true;
+    }
+
+    public static boolean deletePalette(Context context, Palette palette) {
+        if (palette.permanent) return false;
+        List<Palette> user = userPalettes(context);
+        for (int i = 0; i < user.size(); i++) {
+            if (same(user.get(i), palette.bg, palette.ink, palette.card, palette.accent)) {
+                user.remove(i);
+                writeUserPalettes(context, user);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean isActive(Context context, Palette palette) {
+        if (!enabled(context)) return palette.permanent && "Vivid".equals(palette.name);
+        return normalise(palette.bg).equals(normalise(get(context, KEY_BG, "")))
+                && normalise(palette.ink).equals(normalise(get(context, KEY_INK, "")))
+                && normalise(palette.card).equals(normalise(get(context, KEY_CARD, "")))
+                && normalise(palette.accent).equals(normalise(get(context, KEY_ACCENT, "")));
+    }
+
+    private static boolean same(Palette palette, String bg, String ink,
+                                String card, String accent) {
+        return normalise(palette.bg).equals(normalise(bg))
+                && normalise(palette.ink).equals(normalise(ink))
+                && normalise(palette.card).equals(normalise(card))
+                && normalise(palette.accent).equals(normalise(accent));
+    }
+
+    private static List<Palette> userPalettes(Context context) {
+        List<Palette> list = new ArrayList<>();
+        String raw = ScheduleStore.rawPrefs(context).getString(KEY_PALETTES, null);
+        if (raw == null) return list;
+        try {
+            JSONArray array = new JSONArray(raw);
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject json = array.optJSONObject(i);
+                if (json == null) continue;
+                String bg = json.optString("bg");
+                String ink = json.optString("ink");
+                String card = json.optString("card");
+                String accent = json.optString("accent");
+                if (parseHex(bg) == null || parseHex(ink) == null
+                        || parseHex(card) == null || parseHex(accent) == null) {
+                    continue;
+                }
+                list.add(new Palette(bg, ink, card, accent, false, ""));
+            }
+        } catch (JSONException ignored) {
+        }
+        return list;
+    }
+
+    private static void writeUserPalettes(Context context, List<Palette> list) {
+        JSONArray array = new JSONArray();
+        for (Palette palette : list) {
+            JSONObject json = new JSONObject();
+            try {
+                json.put("bg", normalise(palette.bg));
+                json.put("ink", normalise(palette.ink));
+                json.put("card", normalise(palette.card));
+                json.put("accent", normalise(palette.accent));
+                array.put(json);
+            } catch (JSONException ignored) {
+            }
+        }
+        ScheduleStore.rawPrefs(context).edit().putString(KEY_PALETTES, array.toString()).apply();
     }
 
     public static String get(Context context, String key, String fallback) {
@@ -281,6 +409,7 @@ public final class CustomColors {
     }
 
     private static String normalise(String value) {
+        if (value == null) return "";
         String hex = value.trim();
         return hex.startsWith("#") ? hex.toUpperCase() : "#" + hex.toUpperCase();
     }

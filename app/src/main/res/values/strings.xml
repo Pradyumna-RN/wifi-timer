@@ -138,6 +138,10 @@
     <string name="custom_color_card">Timer card</string>
     <string name="custom_color_accent">Accent</string>
     <string name="custom_color_invalid">Enter colours as #RRGGBB</string>
+    <string name="palette_save">Save palette</string>
+    <string name="palette_full">All 10 palette slots are used</string>
+    <string name="palette_builtin">Built-in palette can\'t be removed</string>
+    <string name="palette_delete">Delete palette?</string>
     <string name="delete">Delete</string>
     <string name="delete_confirm">Delete this schedule?</string>
     <string name="cancel">Cancel</string>

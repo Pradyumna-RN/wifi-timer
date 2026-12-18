@@ -34,8 +34,7 @@ public final class ThemeManager {
     }
 
     public static String current(Context context) {
-        String stored = ScheduleStore.get(context).theme();
-        if (MATERIAL_YOU.equals(stored) || IOS.equals(stored) || PLUM.equals(stored)) return stored;
+        // Vivid is the one theme now; the hex palette personalizes it on top.
         return VIVID;
     }
 

@@ -10,6 +10,7 @@ import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -34,7 +35,6 @@ public class SettingsActivity extends ThemedActivity {
     private PillSwitch automationSwitch;
     private TextView automationSub;
     private TextView lastRun;
-    private TextView themeSub;
     private TextView colorsSub;
     private TextView dialSub;
     private boolean bindingUi;
@@ -53,7 +53,6 @@ public class SettingsActivity extends ThemedActivity {
         automationSwitch = findViewById(R.id.automationSwitch);
         automationSub = findViewById(R.id.automationSub);
         lastRun = findViewById(R.id.lastRun);
-        themeSub = findViewById(R.id.themeSub);
         colorsSub = findViewById(R.id.colorsSub);
         dialSub = findViewById(R.id.dialSub);
 
@@ -66,16 +65,13 @@ public class SettingsActivity extends ThemedActivity {
             io.execute(() -> Automation.reschedule(getApplicationContext()));
         });
 
-        View themeRow = findViewById(R.id.themeRow);
         View colorsRow = findViewById(R.id.colorsRow);
         View dialRow = findViewById(R.id.dialRow);
         View accessRow = findViewById(R.id.accessRow);
-        themeRow.setOnClickListener(view -> chooseTheme());
         colorsRow.setOnClickListener(view -> showColorPanel());
         dialRow.setOnClickListener(view -> chooseDialMax());
         accessRow.setOnClickListener(view ->
                 startActivity(new Intent(this, SetupActivity.class)));
-        PressScale.attach(themeRow, 0.985f);
         PressScale.attach(colorsRow, 0.985f);
         PressScale.attach(dialRow, 0.985f);
         PressScale.attach(accessRow, 0.985f);
@@ -91,7 +87,6 @@ public class SettingsActivity extends ThemedActivity {
         }
         updateAutomationLabel();
         refreshLastRun();
-        updateThemeLabel();
         updateColorsLabel();
         updateDialLabel();
     }
@@ -119,6 +114,25 @@ public class SettingsActivity extends ThemedActivity {
         int[] labels = {R.string.custom_color_bg, R.string.custom_color_ink,
                 R.string.custom_color_card, R.string.custom_color_accent};
         final EditText[] inputs = new EditText[keys.length];
+
+        // Saved combinations: the permanent ones first, then the user's (up to 10 total).
+        LinearLayout paletteRow = new LinearLayout(this);
+        paletteRow.setOrientation(LinearLayout.HORIZONTAL);
+        paletteRow.setPadding(0, (int) (6 * density), 0, (int) (2 * density));
+        HorizontalScrollView paletteScroll = new HorizontalScrollView(this);
+        paletteScroll.setHorizontalScrollBarEnabled(false);
+        paletteScroll.addView(paletteRow);
+        list.addView(paletteScroll);
+
+        final Runnable[] rebuildPalettes = new Runnable[1];
+        rebuildPalettes[0] = () -> {
+            paletteRow.removeAllViews();
+            for (CustomColors.Palette palette : CustomColors.palettes(this)) {
+                paletteRow.addView(paletteChip(palette, inputs, rebuildPalettes[0]));
+            }
+        };
+        rebuildPalettes[0].run();
+
         for (int i = 0; i < keys.length; i++) {
             TextView label = new TextView(this);
             label.setText(labels[i]);
@@ -166,6 +180,23 @@ public class SettingsActivity extends ThemedActivity {
             list.addView(fieldRow);
         }
 
+        com.google.android.material.button.MaterialButton savePalette =
+                new com.google.android.material.button.MaterialButton(this);
+        savePalette.setText(R.string.palette_save);
+        savePalette.setOnClickListener(view -> {
+            if (!CustomColors.savePalette(this,
+                    inputs[0].getText().toString(), inputs[1].getText().toString(),
+                    inputs[2].getText().toString(), inputs[3].getText().toString())) {
+                Toast.makeText(this, R.string.palette_full, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            rebuildPalettes[0].run();
+        });
+        LinearLayout.LayoutParams saveParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        saveParams.topMargin = (int) (8 * density);
+        list.addView(savePalette, saveParams);
+
         final androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.settings_custom_colors)
                 .setView(list)
@@ -176,6 +207,7 @@ public class SettingsActivity extends ThemedActivity {
                     for (int i = 0; i < inputs.length; i++) {
                         inputs[i].setText(defaults[i]);
                     }
+                    rebuildPalettes[0].run();
                     updateColorsLabel();
                 })
                 .create();
@@ -192,6 +224,71 @@ public class SettingsActivity extends ThemedActivity {
                 }));
         dialog.show();
         CustomColors.wrapDialog(dialog);
+    }
+
+    /** One saved combination: its background with ink / card / accent dots. */
+    private View paletteChip(CustomColors.Palette palette, EditText[] inputs, Runnable refresh) {
+        float density = getResources().getDisplayMetrics().density;
+        LinearLayout chip = new LinearLayout(this);
+        chip.setOrientation(LinearLayout.HORIZONTAL);
+        chip.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, (int) (44 * density));
+        chipParams.setMarginEnd((int) (8 * density));
+        chip.setLayoutParams(chipParams);
+        chip.setPadding((int) (12 * density), 0, (int) (12 * density), 0);
+
+        int bg = CustomColors.parseHex(palette.bg);
+        GradientDrawable bgShape = new GradientDrawable();
+        bgShape.setCornerRadius(14 * density);
+        bgShape.setColor(bg);
+        if (CustomColors.isActive(this, palette)) {
+            bgShape.setStroke((int) (2 * density),
+                    CustomColors.luminance(bg) > 140 ? 0xFF0C0C0E : 0xFFFFFFFF);
+        }
+        chip.setBackground(bgShape);
+
+        for (String hex : new String[]{palette.ink, palette.card, palette.accent}) {
+            View dot = new View(this);
+            GradientDrawable dotBg = new GradientDrawable();
+            dotBg.setShape(GradientDrawable.OVAL);
+            dotBg.setColor(CustomColors.parseHex(hex));
+            dot.setBackground(dotBg);
+            LinearLayout.LayoutParams dotParams = new LinearLayout.LayoutParams(
+                    (int) (10 * density), (int) (10 * density));
+            dotParams.setMarginStart((int) (4 * density));
+            chip.addView(dot, dotParams);
+        }
+
+        chip.setOnClickListener(view -> {
+            if ("Vivid".equals(palette.name)) {
+                CustomColors.clear(this);
+            } else {
+                CustomColors.save(this, palette.bg, palette.ink, palette.card, palette.accent);
+            }
+            String[] values = {palette.bg, palette.ink, palette.card, palette.accent};
+            for (int i = 0; i < inputs.length && i < values.length; i++) {
+                if (inputs[i] != null) inputs[i].setText(values[i]);
+            }
+            refresh.run();
+            updateColorsLabel();
+        });
+        chip.setOnLongClickListener(view -> {
+            if (palette.permanent) {
+                Toast.makeText(this, R.string.palette_builtin, Toast.LENGTH_SHORT).show();
+                return true;
+            }
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.palette_delete)
+                    .setPositiveButton(R.string.delete, (dialog, which) -> {
+                        CustomColors.deletePalette(this, palette);
+                        refresh.run();
+                    })
+                    .setNegativeButton(R.string.cancel, null)
+                    .show();
+            return true;
+        });
+        return chip;
     }
 
     private void updateSwatch(GradientDrawable swatch, String hex) {
@@ -267,37 +364,4 @@ public class SettingsActivity extends ThemedActivity {
         }
     }
 
-    private void updateThemeLabel() {
-        if (ThemeManager.isMaterialYou(this)) {
-            themeSub.setText(R.string.settings_theme_you);
-        } else if (ThemeManager.isVivid(this)) {
-            themeSub.setText(R.string.settings_theme_vivid);
-        } else if (ThemeManager.isPlum(this)) {
-            themeSub.setText(R.string.settings_theme_plum);
-        } else {
-            themeSub.setText(R.string.settings_theme_ios);
-        }
-    }
-
-    /** Vivid lime/black/orange palette (default), Material You (dynamic) or the flat iOS palette. */
-    private void chooseTheme() {
-        final String[] values = {ThemeManager.VIVID, ThemeManager.MATERIAL_YOU,
-                ThemeManager.IOS, ThemeManager.PLUM};
-        String current = ThemeManager.current(this);
-        int checked = 0;
-        for (int i = 0; i < values.length; i++) {
-            if (values[i].equals(current)) checked = i;
-        }
-        AlertDialog themeDialog = new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.menu_theme)
-                .setSingleChoiceItems(R.array.theme_names, checked, (dialog, which) -> {
-                    dialog.dismiss();
-                    if (values[which].equals(current)) return;
-                    ThemeManager.set(this, values[which]);
-                    recreate();
-                })
-                .setNegativeButton(R.string.cancel, null)
-                .show();
-        CustomColors.wrapDialog(themeDialog);
-    }
 }
