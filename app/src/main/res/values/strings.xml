@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wi-Fi Timer</string>
+    <string name="app_subtitle">Wi-Fi, Bluetooth, mobile data and GPS on a timetable.</string>
+
+
+    <string name="tab_wifi">Wi-Fi</string>
+    <string name="tab_bluetooth">Bluetooth</string>
+    <string name="tab_data">Data</string>
+    <string name="tab_location">GPS</string>
+
+    <string name="control_add">Add time</string>
+    <string name="control_empty">Tap “Add time” to switch this radio on or off at a set time.</string>
+    <string name="page_empty_title">Nothing scheduled</string>
+    <string name="page_summary_none">No times yet</string>
+    <string name="page_state_needs_access">Needs access</string>
+    <string name="page_state_unknown">—</string>
+    <plurals name="control_count">
+        <item quantity="one">%1$d time set</item>
+        <item quantity="other">%1$d times set</item>
+    </plurals>
+    <string name="entry_summary">%1$s · %2$s</string>
+    <string name="action_on">Turns on</string>
+    <string name="action_off">Turns off</string>
+
+    <string name="event_new">New time</string>
+    <string name="event_edit">Edit time</string>
+    <string name="event_action">Action</string>
+    <string name="timer_time">Time</string>
+    <string name="timer_repeat">Repeat on</string>
+    <string name="remove">Remove</string>
+    <string name="day_mon">Mon</string>
+    <string name="day_tue">Tue</string>
+    <string name="day_wed">Wed</string>
+    <string name="day_thu">Thu</string>
+    <string name="day_fri">Fri</string>
+    <string name="day_sat">Sat</string>
+    <string name="day_sun">Sun</string>
+
+    <string name="timer_dial_title">Sleep timer</string>
+    <string name="timer_dial_idle">Timer length: %1$d minutes</string>
+    <string name="timer_dial_running">Timer running, %1$s left</string>
+    <string name="timer_unit_left">left</string>
+    <string name="timer_min_unit">min</string>
+
+    <string name="timer_running_sub">All radios turn off at %1$s</string>
+    <string name="timer_running_sub_targets">%1$s turn off at %2$s</string>
+    <string name="timer_turns_off">Turns off %1$s</string>
+    <string name="timer_custom">Custom duration…</string>
+    <string name="timer_cancel">Cancel timer</string>
+    <string name="timer_started">Timer set for %1$s</string>
+    <string name="timer_notification_channel">Sleep timer</string>
+    <string name="timer_notification_channel_desc">Countdown and controls for the sleep timer</string>
+    <string name="timer_notification_title">Sleep timer running</string>
+    <string name="timer_notification_text">Turns off %1$s · ends at %2$s</string>
+    <string name="timer_notification_stop_now">Stop now</string>
+    <string name="timer_notification_cancel">Cancel</string>
+    <string name="timer_notification_extend">Add 15 min</string>
+    <string name="timer_notification_media">media</string>
+    <string name="timer_cancelled">Timer cancelled</string>
+    <string name="timer_dialog_title">Custom timer</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_invalid">Set a duration first</string>
+    <string name="timer_targets_title">What should the timer do?</string>
+    <string name="timer_targets_button">Turn off: %1$s</string>
+    <string name="timer_targets_all">All radios</string>
+    <string name="timer_targets_all_lower">all radios</string>
+    <string name="timer_targets_none">Pick at least one radio to turn off</string>
+    <string name="timer_stop_media">Stop music/video &amp; go home</string>
+    <string name="timer_media_short">stops music</string>
+    <string name="timer_shizuku_wifi_hint">If Shizuku was started over wireless debugging, turning Wi-Fi off stops it.</string>
+    <string name="timer_hours_short">%1$d h</string>
+    <string name="timer_minutes_short">%1$d min</string>
+    <string name="timer_hours_suffix">h</string>
+    <string name="timer_minutes_suffix">min</string>
+
+    <string name="tile_timer">Sleep timer</string>
+    <string name="tile_timer_desc">Start the radio countdown</string>
+    <plurals name="tile_timer_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+
+    <string name="automation">Automation</string>
+    <string name="automation_on">Times and schedules are being applied</string>
+    <string name="automation_off">All automation is paused</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_automation">Automation</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_summary">Plum, Material You or the iOS palette</string>
+    <string name="settings_theme_you">Material You</string>
+    <string name="settings_theme_vivid">Vivid colours</string>
+    <string name="settings_theme_ios">iOS palette</string>
+    <string name="settings_theme_plum">Plum palette</string>
+    <string name="settings_access">Access setup</string>
+    <string name="settings_access_summary">Root, Shizuku and battery settings</string>
+
+    <string name="setup">Set up</string>
+    <string name="manage">Manage</string>
+    <string name="status_ready_root">Root access — full control</string>
+    <string name="status_ready_root_sub">All radios can be switched by the scheduler.</string>
+    <string name="status_ready_shizuku">Shizuku access — full control</string>
+    <string name="status_ready_shizuku_sub">All radios can be switched while Shizuku is running.</string>
+    <string name="status_limited">Limited mode</string>
+    <string name="status_limited_sub">Wi-Fi and Bluetooth only. Tap to enable full control.</string>
+
+    <string name="menu_timer">Sleep timer</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_run_now">Apply now</string>
+    <string name="menu_setup">Access setup</string>
+    <string name="menu_battery">Disable battery optimisation</string>
+
+    <string name="radio_wifi">Wi-Fi</string>
+    <string name="radio_bluetooth">Bluetooth</string>
+    <string name="radio_data">Mobile data</string>
+    <string name="radio_location">GPS</string>
+
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
+    <string name="state_unknown">Unknown</string>
+    <string name="state_needs_access">Needs access</string>
+
+    <string name="schedule_name">Name</string>
+    <string name="schedule_name_hint">Night time</string>
+    <string name="schedule_days">Days</string>
+    <string name="schedule_time">Time</string>
+    <string name="schedule_time_summary">%1$s · At %2$s</string>
+    <string name="schedule_actions">When it fires</string>
+    <string name="schedule_actions_hint">Each control is switched on or off, or left unchanged, at this time.</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm">Delete this schedule?</string>
+    <string name="cancel">Cancel</string>
+    <string name="err_days">Pick at least one day</string>
+    <string name="err_actions">Set at least one control to On or Off</string>
+    <string name="saved">Schedule saved</string>
+
+    <string name="opt_leave">Leave</string>
+
+    <string name="setup_title">Access setup</string>
+    <string name="setup_intro">Android does not let normal apps switch mobile data or GPS, and since Android 13 it blocks Wi-Fi and Bluetooth too. This app needs one of these access paths:\n\n• Root (Magisk / KernelSU) — best, fully automatic, survives reboots.\n• Shizuku — no root, but Shizuku must be started again after each reboot (wireless debugging).\n• Limited mode — Wi-Fi and Bluetooth only, on Android 12 and older.</string>
+    <string name="setup_current">Current access</string>
+    <string name="setup_check">Re-check access</string>
+    <string name="setup_grant_shizuku">Grant Shizuku permission</string>
+    <string name="setup_get_shizuku">Install Shizuku</string>
+    <string name="setup_battery">Allow background operation</string>
+    <string name="setup_test_radios">Test radio control</string>
+    <string name="test_running">Testing radios…</string>
+    <string name="test_title">Radio test</string>
+    <string name="setup_battery_sub">Exempt this app from battery optimisation so alarms are not delayed.</string>
+    <string name="setup_detail_root">su is available. Schedules apply automatically, including after a reboot.</string>
+    <string name="setup_detail_shizuku">Shizuku is running. Schedules work until the phone reboots; then start Shizuku again.</string>
+    <string name="setup_detail_none">No privileged access. Wi-Fi and Bluetooth can still be switched on Android 12 or older; mobile data and location need root or Shizuku.</string>
+    <string name="shizuku_missing">Shizuku is not running. Install it and start it with wireless debugging.</string>
+    <string name="shizuku_denied">Shizuku permission was denied. Tap “Grant Shizuku permission” again.</string>
+    <string name="shizuku_granted">Shizuku access granted.</string>
+    <string name="root_found">Root access found.</string>
+    <string name="no_access">No root or Shizuku access detected.</string>
+    <string name="access_label_root">Root (su)</string>
+    <string name="access_label_shizuku">Shizuku</string>
+    <string name="access_label_none">Limited mode</string>
+
+    <string name="toast_applied">%1$s</string>
+    <string name="toast_unsupported">%1$s needs root or Shizuku</string>
+    <string name="toast_blocked">%1$s was blocked by Android. Set up root or Shizuku.</string>
+    <string name="toast_failed">%1$s failed: %2$s</string>
+    <string name="last_run_none">Never run</string>
+    <string name="last_run">Last run %1$s</string>
+    <string name="last_run_title">Last scheduled run</string>
+    <string name="back">Back</string>
+    <string name="nothing_to_do">Nothing to change</string>
+</resources>

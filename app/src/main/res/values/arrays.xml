@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_theme">Appearance</string>
+
+    <string-array name="theme_names">
+        <item>Vivid — lime, black and orange (default)</item>
+        <item>Material You — dynamic colour from wallpaper</item>
+        <item>iOS - flat inset lists</item>
+        <item>Plum - cream and deep plum</item>
+    </string-array>
+</resources>

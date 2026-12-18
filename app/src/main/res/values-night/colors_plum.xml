@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Plum theme (dark): deep plum #381932 canvas with warm cream #FFF3E6 ink. -->
+    <color name="plum_background">#381932</color>
+    <color name="plum_card">#43253C</color>
+    <color name="plum_surface_container_lowest">#2C1127</color>
+    <color name="plum_surface_container_low">#43253C</color>
+    <color name="plum_surface_container">#4A2B44</color>
+    <color name="plum_surface_container_highest">#57344F</color>
+    <color name="plum_surface_variant">#4A2B44</color>
+
+    <color name="plum_primary">#FFF3E6</color>
+    <color name="plum_on_primary">#381932</color>
+    <color name="plum_primary_container">#4E2A45</color>
+    <color name="plum_on_primary_container">#FFF3E6</color>
+    <color name="plum_secondary">#E3A9BE</color>
+    <color name="plum_on_secondary">#3A1028</color>
+    <color name="plum_secondary_container">#5A3049</color>
+    <color name="plum_on_secondary_container">#FFD9E6</color>
+    <color name="plum_tertiary">#E3A9BE</color>
+    <color name="plum_on_tertiary">#381932</color>
+    <color name="plum_tertiary_container">#5A3049</color>
+    <color name="plum_on_tertiary_container">#FFD9E6</color>
+
+    <color name="plum_on_surface">#FFF3E6</color>
+    <color name="plum_on_surface_variant">#D3B7C4</color>
+    <color name="plum_outline">#A88B99</color>
+    <color name="plum_outline_variant">#5A3A52</color>
+
+    <color name="plum_tab_text">#E8D3DC</color>
+    <color name="plum_switch_off_thumb">#B99AA8</color>
+    <color name="plum_entry_disabled">#B79AA7</color>
+    <color name="plum_error">#FFB4AB</color>
+    <color name="plum_on_error">#690005</color>
+</resources>

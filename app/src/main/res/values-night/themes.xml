@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RadioScheduler" parent="Base.Theme.RadioScheduler">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+
+        <item name="colorSurface">@color/background</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+
+        <item name="colorSurfaceContainerLowest">@color/surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/card</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_container_highest</item>
+
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+
+        <item name="rsCardCorner">30dp</item>
+        <item name="rsSwitchTrackOn">@color/primary</item>
+        <item name="rsSwitchThumbOn">@color/on_primary</item>
+        <item name="rsSwitchCheckOn">@color/primary</item>
+        <item name="rsSwitchOffThumb">@color/on_surface_variant</item>
+        <item name="rsTabText">?attr/colorOnSurfaceVariant</item>
+        <item name="rsEntryDisabled">?attr/colorOnSurfaceVariant</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
+
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.RadioScheduler.Vivid" parent="Base.Theme.RadioScheduler">
+        <item name="colorPrimary">@color/vivid_primary</item>
+        <item name="colorOnPrimary">@color/vivid_on_primary</item>
+        <item name="colorPrimaryContainer">@color/vivid_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/vivid_on_primary_container</item>
+        <item name="colorSecondary">@color/vivid_secondary</item>
+        <item name="colorOnSecondary">@color/vivid_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/vivid_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/vivid_on_secondary_container</item>
+        <item name="colorTertiary">@color/vivid_tertiary</item>
+        <item name="colorOnTertiary">@color/vivid_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/vivid_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/vivid_on_tertiary_container</item>
+
+        <item name="colorSurface">@color/vivid_background</item>
+        <item name="colorOnSurface">@color/vivid_on_surface</item>
+        <item name="colorSurfaceVariant">@color/vivid_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/vivid_on_surface_variant</item>
+        <item name="colorOutline">@color/vivid_outline</item>
+        <item name="colorOutlineVariant">@color/vivid_outline_variant</item>
+
+        <item name="colorSurfaceContainerLowest">@color/vivid_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/vivid_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/vivid_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/vivid_card</item>
+        <item name="colorSurfaceContainerHighest">@color/vivid_surface_container_highest</item>
+
+        <item name="colorError">@color/vivid_error</item>
+        <item name="colorOnError">@color/vivid_on_error</item>
+
+        <item name="rsCardCorner">30dp</item>
+        <item name="rsSwitchTrackOn">@color/timer_lime</item>
+        <item name="rsSwitchThumbOn">@color/ink_black</item>
+        <item name="rsSwitchCheckOn">@color/timer_lime</item>
+        <item name="rsSwitchOffThumb">@color/vivid_switch_off_thumb</item>
+        <item name="rsTabText">@color/vivid_tab_text</item>
+        <item name="rsEntryDisabled">@color/vivid_entry_disabled</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
+        <item name="colorControlNormal">?attr/colorOnSurface</item>
+
+        <item name="android:colorBackground">@color/vivid_background</item>
+        <item name="android:windowBackground">@color/vivid_background</item>
+        <item name="android:statusBarColor">@color/vivid_background</item>
+        <item name="android:navigationBarColor">@color/vivid_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.RadioScheduler.MaterialYou" parent="Base.Theme.RadioScheduler">
+        <item name="colorPrimary">@color/m3_primary</item>
+        <item name="colorOnPrimary">@color/m3_on_primary</item>
+        <item name="colorPrimaryContainer">@color/m3_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/m3_on_primary_container</item>
+        <item name="colorSecondary">@color/m3_secondary</item>
+        <item name="colorOnSecondary">@color/m3_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
+        <item name="colorTertiary">@color/m3_tertiary</item>
+        <item name="colorOnTertiary">@color/m3_on_tertiary</item>
+
+        <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorSurfaceVariant">@color/m3_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorOutline">@color/m3_outline</item>
+        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
+
+        <item name="colorSurfaceContainerLowest">@color/m3_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/m3_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/m3_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/m3_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/m3_surface_container_highest</item>
+
+        <item name="colorError">@color/m3_error</item>
+        <item name="colorOnError">@color/m3_on_error</item>
+
+        <item name="rsCardCorner">30dp</item>
+        <item name="rsSwitchTrackOn">@color/m3_primary</item>
+        <item name="rsSwitchThumbOn">@color/m3_on_primary</item>
+        <item name="rsSwitchCheckOn">@color/m3_primary</item>
+        <item name="rsSwitchOffThumb">?attr/colorOnSurfaceVariant</item>
+        <item name="rsTabText">?attr/colorOnSurfaceVariant</item>
+        <item name="rsEntryDisabled">?attr/colorOnSurfaceVariant</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
+
+        <item name="android:colorBackground">@color/m3_surface</item>
+        <item name="android:windowBackground">@color/m3_surface</item>
+        <item name="android:statusBarColor">@color/m3_surface</item>
+        <item name="android:navigationBarColor">@color/m3_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Plum (dark): deep plum canvas, cream ink, rose accent. -->
+    <style name="Theme.RadioScheduler.Plum" parent="Base.Theme.RadioScheduler">
+        <item name="colorPrimary">@color/plum_primary</item>
+        <item name="colorOnPrimary">@color/plum_on_primary</item>
+        <item name="colorPrimaryContainer">@color/plum_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/plum_on_primary_container</item>
+        <item name="colorSecondary">@color/plum_secondary</item>
+        <item name="colorOnSecondary">@color/plum_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/plum_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/plum_on_secondary_container</item>
+        <item name="colorTertiary">@color/plum_tertiary</item>
+        <item name="colorOnTertiary">@color/plum_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/plum_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/plum_on_tertiary_container</item>
+
+        <item name="colorSurface">@color/plum_background</item>
+        <item name="colorOnSurface">@color/plum_on_surface</item>
+        <item name="colorSurfaceVariant">@color/plum_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/plum_on_surface_variant</item>
+        <item name="colorOutline">@color/plum_outline</item>
+        <item name="colorOutlineVariant">@color/plum_outline_variant</item>
+
+        <item name="colorSurfaceContainerLowest">@color/plum_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/plum_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/plum_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/plum_card</item>
+        <item name="colorSurfaceContainerHighest">@color/plum_surface_container_highest</item>
+
+        <item name="colorError">@color/plum_error</item>
+        <item name="colorOnError">@color/plum_on_error</item>
+
+        <item name="rsCardCorner">30dp</item>
+        <item name="rsSwitchTrackOn">@color/plum_primary</item>
+        <item name="rsSwitchThumbOn">@color/plum_on_primary</item>
+        <item name="rsSwitchCheckOn">@color/plum_primary</item>
+        <item name="rsSwitchOffThumb">@color/plum_switch_off_thumb</item>
+        <item name="rsTabText">@color/plum_tab_text</item>
+        <item name="rsEntryDisabled">@color/plum_entry_disabled</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
+        <item name="colorControlNormal">?attr/colorOnSurface</item>
+
+        <item name="android:colorBackground">@color/plum_background</item>
+        <item name="android:windowBackground">@color/plum_background</item>
+        <item name="android:statusBarColor">@color/plum_background</item>
+        <item name="android:navigationBarColor">@color/plum_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

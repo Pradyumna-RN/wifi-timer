@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:background="@android:color/transparent"
+            app:contentInsetEnd="14dp"
+            app:contentInsetStart="24dp"
+            app:title="@string/app_name"
+            app:titleTextAppearance="@style/Text.RadioScheduler.AppBar" />
+
+        <!-- Everything below the toolbar scrolls as one sheet: timer card, tabs and times. -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+        <!-- Setup prompt: only visible while full access is missing. -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/statusCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            app:cardBackgroundColor="?attr/colorSecondaryContainer"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="0dp"
+            app:rippleColor="?attr/colorSecondary"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/statusTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/status_limited"
+                        android:textAppearance="@style/Text.RadioScheduler.Title"
+                        android:textColor="?attr/colorOnSecondaryContainer" />
+
+                    <TextView
+                        android:id="@+id/statusSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/status_limited_sub"
+                        android:textAppearance="@style/Text.RadioScheduler.Caption"
+                        android:textColor="?attr/colorOnSecondaryContainer" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/statusAction"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    app:backgroundTint="?attr/colorSecondary"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:text="@string/setup"
+                    android:textAppearance="@style/TextAppearance.RadioScheduler.TimerButton"
+                    android:textColor="?attr/colorOnSecondary"
+                    android:textSize="14sp"
+                    app:cornerRadius="20dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Sleep timer: the lime hero card. It turns the selected radios off when the countdown ends. -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/timerCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="16dp"
+            app:cardBackgroundColor="?attr/colorPrimaryContainer"
+            app:cardCornerRadius="42dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="22dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="17dp">
+
+                <TextView
+                    android:id="@+id/timerTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="@string/timer_dial_title"
+                    android:textAppearance="@style/Text.RadioScheduler.TimerTitle" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/timerTargets"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.8"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="36dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textAllCaps="false"
+                    android:textAppearance="@style/Text.RadioScheduler.TimerSub"
+                    android:textColor="?attr/colorOnPrimaryContainer"
+                    app:cornerRadius="18dp"
+                    app:rippleColor="?attr/colorOnPrimaryContainer"
+                    tools:text="Turns off Wi-Fi, Bluetooth" />
+
+                <com.prady.wifitimer.widget.CircularTimerView
+                    android:id="@+id/timerDial"
+                    android:layout_width="match_parent"
+                    android:layout_height="222dp"
+                    android:layout_marginTop="5dp" />
+
+                <TextView
+                    android:id="@+id/timerSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:alpha="0.8"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:textAppearance="@style/Text.RadioScheduler.TimerSub"
+                    android:visibility="gone"
+                    tools:text="All radios turn off at 11:00 PM"
+                    tools:visibility="visible" />
+
+                <LinearLayout
+                    android:id="@+id/timerButtons"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/timerStart"
+                        style="@style/Widget.Material3.Button"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:stateListAnimator="@null"
+                        app:backgroundTint="?attr/colorOnPrimaryContainer"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="@string/timer_start"
+                        android:textAppearance="@style/TextAppearance.RadioScheduler.TimerButton"
+                        android:textColor="?attr/colorPrimaryContainer"
+                        app:cornerRadius="29dp"
+                        app:icon="@drawable/ic_play"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp"
+                        app:iconSize="16dp"
+                        app:iconTint="?attr/colorPrimaryContainer"
+                        app:rippleColor="?attr/colorPrimaryContainer" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/timerCancel"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/timer_cancel"
+                    android:textAppearance="@style/TextAppearance.RadioScheduler.TimerButton"
+                    android:textColor="?attr/colorOnPrimaryContainer"
+                    android:textSize="15sp"
+                    android:visibility="gone"
+                    app:cornerRadius="24dp"
+                    app:rippleColor="?attr/colorOnPrimaryContainer" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Pills for the four controls; filled in programmatically and spread
+             edge to edge so they line up with the timer card above. -->
+        <LinearLayout
+            android:id="@+id/actionTabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:orientation="horizontal" />
+
+        <!-- The current control's page: header, empty state and its times. Swipe sideways. -->
+        <androidx.viewpager.widget.ViewPager
+            android:id="@+id/actionPager"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:overScrollMode="never" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+
+    <!-- Add time: a single + button, same orange rounded square as before. -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="20dp"
+        android:outlineAmbientShadowColor="?attr/colorSecondary"
+        android:outlineSpotShadowColor="?attr/colorSecondary"
+        android:src="@drawable/ic_add"
+        android:stateListAnimator="@null"
+        app:backgroundTint="?attr/colorSecondary"
+        app:elevation="8dp"
+        app:ensureMinTouchTargetSize="false"
+        app:fabCustomSize="64dp"
+        app:fabSize="normal"
+        app:maxImageSize="26dp"
+        app:rippleColor="?attr/colorOnSecondary"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.RadioScheduler.Fab"
+        app:tint="?attr/colorOnSecondary" />
+</FrameLayout>

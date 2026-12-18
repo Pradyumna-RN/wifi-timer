@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vivid theme (default, light). Values sampled straight from the light mockup:
+         warm near-white canvas #F7F7F4, white cards, ink #0C0C0E, lime #D4FF4F, orange #FF5A36. -->
+    <color name="vivid_background">#F7F7F4</color>
+    <color name="vivid_card">#FFFFFF</color>
+    <color name="vivid_surface_container_lowest">#FFFFFF</color>
+    <color name="vivid_surface_container_low">#FFFFFF</color>
+    <color name="vivid_surface_container">#EBEBE6</color>
+    <color name="vivid_surface_container_highest">#E4E4DF</color>
+    <color name="vivid_surface_variant">#EBEBE6</color>
+
+    <color name="vivid_primary">#0C0C0E</color>
+    <color name="vivid_on_primary">#FFFFFF</color>
+    <color name="vivid_primary_container">#D4FF4F</color>
+    <color name="vivid_on_primary_container">#0C0C0E</color>
+    <color name="vivid_secondary">#FF5A36</color>
+    <color name="vivid_on_secondary">#0C0C0E</color>
+    <color name="vivid_secondary_container">#FFE3DB</color>
+    <color name="vivid_on_secondary_container">#3A0E04</color>
+    <color name="vivid_tertiary">#D4FF4F</color>
+    <color name="vivid_on_tertiary">#0C0C0E</color>
+    <color name="vivid_tertiary_container">#EEFFC0</color>
+    <color name="vivid_on_tertiary_container">#1B2400</color>
+
+    <color name="vivid_on_surface">#0C0C0E</color>
+    <color name="vivid_on_surface_variant">#62626C</color>
+    <color name="vivid_outline">#8A8A94</color>
+    <color name="vivid_outline_variant">#ECECE8</color>
+
+    <!-- Unselected tab label and the off-state switch thumb from the mockup. -->
+    <color name="vivid_tab_text">#45454D</color>
+    <color name="vivid_switch_off_thumb">#8A8A94</color>
+
+    <color name="vivid_entry_disabled">#7A7A84</color>
+
+    <color name="vivid_error">#E5484D</color>
+    <color name="vivid_on_error">#FFFFFF</color>
+</resources>

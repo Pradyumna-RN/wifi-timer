@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+
+    <!-- Radio header with live state; scrolls away with the sheet. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="4dp">
+
+        <ImageView
+            android:id="@+id/pageIcon"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_circle_accent"
+            android:contentDescription="@null"
+            android:padding="16dp"
+            app:tint="?attr/colorOnSecondary"
+            tools:src="@drawable/ic_wifi" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/pageTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:textAppearance="@style/Text.RadioScheduler.PageTitle"
+                tools:text="Mobile data" />
+
+            <TextView
+                android:id="@+id/pageSub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:includeFontPadding="false"
+                android:textAppearance="@style/Text.RadioScheduler.PageMeta"
+                tools:text="3 times set" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/pageState"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_pill"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:minWidth="48dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textAppearance="@style/Text.RadioScheduler.StatePill"
+            tools:text="Off" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/actionEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="36dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
+
+        <ImageView
+            android:id="@+id/emptyIcon"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_circle_accent"
+            android:contentDescription="@null"
+            android:padding="22dp"
+            android:src="@drawable/ic_clock"
+            app:tint="?attr/colorOnSecondary" />
+
+        <TextView
+            android:id="@+id/actionEmptyTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="@string/page_empty_title"
+            android:textAppearance="@style/Text.RadioScheduler.Title" />
+
+        <TextView
+            android:id="@+id/actionEmptyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.25"
+            android:textAppearance="@style/Text.RadioScheduler.Subtitle"
+            tools:text="Tap “Add time” to switch this radio on or off at a set time." />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/actionEntries"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="96dp" />
+</LinearLayout>

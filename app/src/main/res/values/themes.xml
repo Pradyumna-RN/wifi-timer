@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Outfit is the one typeface: Material's own text appearances are pointed
+         at Outfit so system-styled widgets (dialogs, menus, pickers) match too.
+         No theme-level fontFamily: it would override per-view weights. -->
+    <style name="Base.Theme.RadioScheduler" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.RadioScheduler.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.RadioScheduler.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.RadioScheduler.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.RadioScheduler.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.RadioScheduler.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.RadioScheduler.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.RadioScheduler.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.RadioScheduler.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.RadioScheduler.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.RadioScheduler.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.RadioScheduler.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.RadioScheduler.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.RadioScheduler.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.RadioScheduler.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.RadioScheduler.LabelSmall</item>
+    </style>
+
+    <style name="Theme.RadioScheduler" parent="Base.Theme.RadioScheduler">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+
+        <item name="colorSurface">@color/background</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+
+        <item name="colorSurfaceContainerLowest">@color/surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/card</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_container_highest</item>
+
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+
+        <item name="rsCardCorner">30dp</item>
+        <item name="rsSwitchTrackOn">@color/primary</item>
+        <item name="rsSwitchThumbOn">@color/on_primary</item>
+        <item name="rsSwitchCheckOn">@color/primary</item>
+        <item name="rsSwitchOffThumb">@color/on_surface_variant</item>
+        <item name="rsTabText">?attr/colorOnSurfaceVariant</item>
+        <item name="rsEntryDisabled">?attr/colorOnSurfaceVariant</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
+
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Vivid (default): lime timer card, black ink, orange radio tiles and FAB.
+         Light: warm near-white canvas, white cards; dark: near-black canvas, charcoal cards. -->
+    <style name="Theme.RadioScheduler.Vivid" parent="Base.Theme.RadioScheduler">
+        <item name="colorPrimary">@color/vivid_primary</item>
+        <item name="colorOnPrimary">@color/vivid_on_primary</item>
+        <item name="colorPrimaryContainer">@color/vivid_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/vivid_on_primary_container</item>
+        <item name="colorSecondary">@color/vivid_secondary</item>
+        <item name="colorOnSecondary">@color/vivid_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/vivid_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/vivid_on_secondary_container</item>
+        <item name="colorTertiary">@color/vivid_tertiary</item>
+        <item name="colorOnTertiary">@color/vivid_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/vivid_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/vivid_on_tertiary_container</item>
+
+        <item name="colorSurface">@color/vivid_background</item>
+        <item name="colorOnSurface">@color/vivid_on_surface</item>
+        <item name="colorSurfaceVariant">@color/vivid_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/vivid_on_surface_variant</item>
+        <item name="colorOutline">@color/vivid_outline</item>
+        <item name="colorOutlineVariant">@color/vivid_outline_variant</item>
+
+        <item name="colorSurfaceContainerLowest">@color/vivid_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/vivid_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/vivid_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/vivid_card</item>
+        <item name="colorSurfaceContainerHighest">@color/vivid_surface_container_highest</item>
+
+        <item name="colorError">@color/vivid_error</item>
+        <item name="colorOnError">@color/vivid_on_error</item>
+
+        <item name="rsCardCorner">30dp</item>
+        <item name="rsSwitchTrackOn">@color/ink_black</item>
+        <item name="rsSwitchThumbOn">@color/timer_lime</item>
+        <item name="rsSwitchCheckOn">@color/ink_black</item>
+        <item name="rsSwitchOffThumb">@color/vivid_switch_off_thumb</item>
+        <item name="rsTabText">@color/vivid_tab_text</item>
+        <item name="rsEntryDisabled">@color/vivid_entry_disabled</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
+        <item name="colorControlNormal">?attr/colorOnSurface</item>
+
+        <item name="android:colorBackground">@color/vivid_background</item>
+        <item name="android:windowBackground">@color/vivid_background</item>
+        <item name="android:statusBarColor">@color/vivid_background</item>
+        <item name="android:navigationBarColor">@color/vivid_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Material You: tonal containers, teal seed, wallpaper colours on Android 12+. -->
+    <style name="Theme.RadioScheduler.MaterialYou" parent="Base.Theme.RadioScheduler">
+        <item name="colorPrimary">@color/m3_primary</item>
+        <item name="colorOnPrimary">@color/m3_on_primary</item>
+        <item name="colorPrimaryContainer">@color/m3_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/m3_on_primary_container</item>
+        <item name="colorSecondary">@color/m3_secondary</item>
+        <item name="colorOnSecondary">@color/m3_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
+        <item name="colorTertiary">@color/m3_tertiary</item>
+        <item name="colorOnTertiary">@color/m3_on_tertiary</item>
+
+        <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorSurfaceVariant">@color/m3_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorOutline">@color/m3_outline</item>
+        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
+
+        <item name="colorSurfaceContainerLowest">@color/m3_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/m3_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/m3_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/m3_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/m3_surface_container_highest</item>
+
+        <item name="colorError">@color/m3_error</item>
+        <item name="colorOnError">@color/m3_on_error</item>
+
+        <item name="rsCardCorner">30dp</item>
+        <item name="rsSwitchTrackOn">@color/m3_primary</item>
+        <item name="rsSwitchThumbOn">@color/m3_on_primary</item>
+        <item name="rsSwitchCheckOn">@color/m3_primary</item>
+        <item name="rsSwitchOffThumb">?attr/colorOnSurfaceVariant</item>
+        <item name="rsTabText">?attr/colorOnSurfaceVariant</item>
+        <item name="rsEntryDisabled">?attr/colorOnSurfaceVariant</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
+
+        <item name="android:colorBackground">@color/m3_surface</item>
+        <item name="android:windowBackground">@color/m3_surface</item>
+        <item name="android:statusBarColor">@color/m3_surface</item>
+        <item name="android:navigationBarColor">@color/m3_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.RadioScheduler.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.RadioScheduler.Tab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">23dp</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.RadioScheduler.Fab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- Overflow menu lives inside a soft circular button. -->
+    <style name="Widget.RadioScheduler.OverflowButton" parent="Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:background">@drawable/bg_circle_button</item>
+        <item name="android:minWidth">44dp</item>
+        <item name="android:maxWidth">44dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:maxHeight">44dp</item>
+    </style>
+
+    <!-- Day chips in the Add time dialog: seven equal pills, black (or lime) when picked. -->
+    <style name="Widget.RadioScheduler.DayChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/rs_chip_bg</item>
+        <item name="android:textColor">@color/rs_chip_text</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:gravity">center</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipCornerRadius">13dp</item>
+        <item name="chipMinHeight">40dp</item>
+        <item name="chipStartPadding">2dp</item>
+        <item name="chipEndPadding">2dp</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+    </style>
+
+    <style name="Widget.RadioScheduler.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:track">@drawable/ios_switch_track</item>
+        <item name="android:thumb">@drawable/ios_switch_thumb</item>
+        <item name="android:switchMinWidth">51dp</item>
+        <item name="android:showText">false</item>
+        <item name="android:thumbTextPadding">0dp</item>
+    </style>
+
+    <!-- Typography: Outfit everywhere. Display numbers 800, headings 700, body/times 700,
+         buttons/tabs/selector 600-700, secondary copy 400-500. -->
+
+    <!-- Material's stock text appearances, restated in Outfit. -->
+    <style name="TextAppearance.RadioScheduler.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:fontFamily">@font/outfit_extrabold</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="android:fontFamily">@font/outfit_extrabold</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/outfit_extrabold</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/outfit_bold</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/outfit_bold</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/outfit_bold</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/outfit_semibold</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/outfit_semibold</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/outfit_semibold</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/outfit_regular</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/outfit_regular</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/outfit_regular</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/outfit_medium</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/outfit_medium</item>
+    </style>
+    <style name="TextAppearance.RadioScheduler.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/outfit_medium</item>
+    </style>
+
+    <style name="Text.RadioScheduler.AppBar" parent="">
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.RadioScheduler.Display" parent="">
+        <item name="android:textSize">36sp</item>
+        <item name="android:letterSpacing">-0.03</item>
+        <item name="android:fontFamily">@font/outfit_extrabold</item>
+        <item name="android:lineSpacingMultiplier">1.1</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.RadioScheduler.Section" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Text.RadioScheduler.Title" parent="">
+        <item name="android:textSize">18sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:fontFamily">@font/outfit_semibold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.RadioScheduler.Body" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/outfit_regular</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.RadioScheduler.Subtitle" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/outfit_regular</item>
+        <item name="android:lineSpacingMultiplier">1.35</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Text.RadioScheduler.Caption" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">@font/outfit_regular</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Text.RadioScheduler.Timer" parent="">
+        <item name="android:textSize">34sp</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.RadioScheduler.TimerTitle" parent="">
+        <item name="android:textSize">26sp</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">?attr/colorOnPrimaryContainer</item>
+    </style>
+
+    <style name="Text.RadioScheduler.TimerSub" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/outfit_medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnPrimaryContainer</item>
+    </style>
+
+    <style name="Text.RadioScheduler.EntryTime" parent="">
+        <item name="android:textSize">30sp</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.RadioScheduler.EntryPeriod" parent="">
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">@font/outfit_semibold</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Text.RadioScheduler.EntrySub" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/outfit_medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Text.RadioScheduler.PageTitle" parent="">
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.RadioScheduler.PageMeta" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/outfit_medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Text.RadioScheduler.StatePill" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.RadioScheduler.Tab" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Text.RadioScheduler.Pill" parent="">
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/outfit_semibold</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="TextAppearance.RadioScheduler.Fab" parent="">
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.RadioScheduler.TimerButton" parent="">
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Plum: warm cream canvas, deep plum ink, rose accent (#FFF3E6 / #381932). -->
+    <style name="Theme.RadioScheduler.Plum" parent="Base.Theme.RadioScheduler">
+        <item name="colorPrimary">@color/plum_primary</item>
+        <item name="colorOnPrimary">@color/plum_on_primary</item>
+        <item name="colorPrimaryContainer">@color/plum_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/plum_on_primary_container</item>
+        <item name="colorSecondary">@color/plum_secondary</item>
+        <item name="colorOnSecondary">@color/plum_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/plum_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/plum_on_secondary_container</item>
+        <item name="colorTertiary">@color/plum_tertiary</item>
+        <item name="colorOnTertiary">@color/plum_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/plum_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/plum_on_tertiary_container</item>
+
+        <item name="colorSurface">@color/plum_background</item>
+        <item name="colorOnSurface">@color/plum_on_surface</item>
+        <item name="colorSurfaceVariant">@color/plum_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/plum_on_surface_variant</item>
+        <item name="colorOutline">@color/plum_outline</item>
+        <item name="colorOutlineVariant">@color/plum_outline_variant</item>
+
+        <item name="colorSurfaceContainerLowest">@color/plum_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/plum_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/plum_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/plum_card</item>
+        <item name="colorSurfaceContainerHighest">@color/plum_surface_container_highest</item>
+
+        <item name="colorError">@color/plum_error</item>
+        <item name="colorOnError">@color/plum_on_error</item>
+
+        <item name="rsCardCorner">30dp</item>
+        <item name="rsSwitchTrackOn">@color/plum_primary</item>
+        <item name="rsSwitchThumbOn">@color/plum_on_primary</item>
+        <item name="rsSwitchCheckOn">@color/plum_primary</item>
+        <item name="rsSwitchOffThumb">@color/plum_switch_off_thumb</item>
+        <item name="rsTabText">@color/plum_tab_text</item>
+        <item name="rsEntryDisabled">@color/plum_entry_disabled</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.RadioScheduler.OverflowButton</item>
+        <item name="colorControlNormal">?attr/colorOnSurface</item>
+
+        <item name="android:colorBackground">@color/plum_background</item>
+        <item name="android:windowBackground">@color/plum_background</item>
+        <item name="android:statusBarColor">@color/plum_background</item>
+        <item name="android:navigationBarColor">@color/plum_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

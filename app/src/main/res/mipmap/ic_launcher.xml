@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy launcher icon (API 24-25): ink rounded square with the lime Wi-Fi arcs and orange dot. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+
+    <path
+        android:fillColor="#0C0C0E"
+        android:pathData="M52,0 L140,0 A52,52 0 0 1 192,52 L192,140 A52,52 0 0 1 140,192 L52,192 A52,52 0 0 1 0,140 L0,52 A52,52 0 0 1 52,0 Z" />
+
+    <path
+        android:fillColor="#FF5A36"
+        android:pathData="M96,122.4 m-13.2,0 a13.2,13.2 0 1,1 26.4,0 a13.2,13.2 0 1,1 -26.4,0" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M71.14,97.54 A35.2,35.2 0 0 1 120.86,97.54"
+        android:strokeColor="#D4FF4F"
+        android:strokeLineCap="round"
+        android:strokeWidth="17.6" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M49.36,75.76 A66,66 0 0 1 142.64,75.76"
+        android:strokeColor="#D4FF4F"
+        android:strokeLineCap="round"
+        android:strokeWidth="17.6" />
+</vector>

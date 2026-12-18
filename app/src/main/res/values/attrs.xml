@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="rsCardCorner" format="dimension" />
+    <!-- Signature on/off switch colours (lime/black in Vivid, theme colours elsewhere). -->
+    <attr name="rsSwitchTrackOn" format="color" />
+    <attr name="rsSwitchThumbOn" format="color" />
+    <attr name="rsSwitchCheckOn" format="color" />
+    <attr name="rsSwitchOffThumb" format="color" />
+    <!-- Label colour of unselected action tabs. -->
+    <attr name="rsTabText" format="color" />
+    <!-- Grey used for the time and caption of a switched-off entry. -->
+    <attr name="rsEntryDisabled" format="color" />
+</resources>
