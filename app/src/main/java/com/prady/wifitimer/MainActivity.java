@@ -28,7 +28,6 @@ import androidx.viewpager.widget.ViewPager;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.chip.Chip;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.timepicker.MaterialTimePicker;
@@ -122,16 +121,14 @@ public class MainActivity extends ThemedActivity {
         actionPager = findViewById(R.id.actionPager);
         if (savedInstanceState != null) currentTab = savedInstanceState.getInt("tab", 0);
 
-        View fab = findViewById(R.id.fab);
         statusCard.setOnClickListener(view -> startActivity(new Intent(this, SetupActivity.class)));
         PressScale.attach(statusCard, 0.985f);
-        PressScale.attach(fab, 0.96f);
         PressScale.attach(timerStart, 0.97f);
         PressScale.attach(timerCancel, 0.97f);
-        fab.setOnClickListener(view -> openEventDialog(Radio.values()[currentTab], null));
 
         // Sleep timer: the dial turns the chosen radios off together when the
         // countdown reaches zero.
+        timerDial.setMaxMinutes(store.dialMaxMinutes());
         timerDial.setMinutes(store.lastTimerMinutes());
         updateTimerTargetsLabel();
         timerStart.setOnClickListener(view -> requestStart(timerDial.getMinutes()));
@@ -525,7 +522,7 @@ public class MainActivity extends ThemedActivity {
         final int[] chips = {R.id.dayMon, R.id.dayTue, R.id.dayWed, R.id.dayThu,
                 R.id.dayFri, R.id.daySat, R.id.daySun};
         for (int i = 0; i < chips.length; i++) {
-            Chip chip = view.findViewById(chips[i]);
+            CheckBox chip = view.findViewById(chips[i]);
             chip.setChecked((initialDays & (1 << i)) != 0);
         }
 
@@ -567,7 +564,7 @@ public class MainActivity extends ThemedActivity {
                 dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {
                     int daysMask = 0;
                     for (int i = 0; i < chips.length; i++) {
-                        Chip chip = view.findViewById(chips[i]);
+                        CheckBox chip = view.findViewById(chips[i]);
                         if (chip.isChecked()) daysMask |= 1 << i;
                     }
                     if (daysMask == 0) {
@@ -686,14 +683,6 @@ public class MainActivity extends ThemedActivity {
         mediaBox.setMinHeight((int) (48 * density));
         list.addView(mediaBox);
 
-        // Shizuku started over wireless debugging cannot survive Wi-Fi being off.
-        if (Backend.get().mode() == Backend.Mode.SHIZUKU) {
-            TextView hint = new TextView(this);
-            hint.setText(R.string.timer_shizuku_wifi_hint);
-            hint.setTextAppearance(R.style.Text_RadioScheduler_Caption);
-            hint.setPadding(0, (int) (6 * density), 0, 0);
-            list.addView(hint);
-        }
 
         final AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.timer_targets_title)
@@ -861,7 +850,7 @@ public class MainActivity extends ThemedActivity {
                         Toast.makeText(this, R.string.timer_invalid, Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    timerDial.setMinutes(Math.min(CircularTimerView.MAX_MINUTES, total));
+                    timerDial.setMinutes(Math.min(timerDial.getMaxMinutes(), total));
                     if (timerSetupFlow) {
                         timerSetupFlow = false;
                         pendingStartMinutes = total;
@@ -885,6 +874,10 @@ public class MainActivity extends ThemedActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+        if (id == R.id.action_add) {
+            openEventDialog(Radio.values()[currentTab], null);
+            return true;
+        }
         if (id == R.id.action_settings) {
             startActivity(new Intent(this, SettingsActivity.class));
             return true;

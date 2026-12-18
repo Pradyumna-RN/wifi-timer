@@ -174,25 +174,27 @@
     <!-- Overflow menu lives inside a soft circular button. -->
     <style name="Widget.RadioScheduler.OverflowButton" parent="Widget.AppCompat.ActionButton.Overflow">
         <item name="android:background">@drawable/bg_circle_button</item>
+        <item name="android:src">@drawable/ic_overflow</item>
+        <item name="android:padding">10dp</item>
         <item name="android:minWidth">44dp</item>
         <item name="android:maxWidth">44dp</item>
         <item name="android:minHeight">44dp</item>
         <item name="android:maxHeight">44dp</item>
     </style>
 
-    <!-- Day chips in the Add time dialog: seven equal pills, black (or lime) when picked. -->
-    <style name="Widget.RadioScheduler.DayChip" parent="Widget.Material3.Chip.Filter">
-        <item name="chipBackgroundColor">@color/rs_chip_bg</item>
-        <item name="android:textColor">@color/rs_chip_text</item>
-        <item name="android:textSize">12sp</item>
+    <!-- Day pills in the Add time dialog: seven equal blocks, black (or lime) when
+         picked. A borderless check box keeps the letter exactly centred. -->
+    <style name="Widget.RadioScheduler.DayChip" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/bg_day_chip</item>
         <item name="android:gravity">center</item>
-        <item name="checkedIconVisible">false</item>
-        <item name="chipStrokeWidth">0dp</item>
-        <item name="chipCornerRadius">13dp</item>
-        <item name="chipMinHeight">40dp</item>
-        <item name="chipStartPadding">2dp</item>
-        <item name="chipEndPadding">2dp</item>
-        <item name="ensureMinTouchTargetSize">false</item>
+        <item name="android:fontFamily">@font/outfit_bold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/rs_chip_text</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
     </style>
 
     <style name="Widget.RadioScheduler.Switch" parent="Widget.AppCompat.CompoundButton.Switch">

@@ -68,7 +68,6 @@
     <string name="timer_targets_none">Pick at least one radio to turn off</string>
     <string name="timer_stop_media">Stop music/video &amp; go home</string>
     <string name="timer_media_short">stops music</string>
-    <string name="timer_shizuku_wifi_hint">If Shizuku was started over wireless debugging, turning Wi-Fi off stops it.</string>
     <string name="timer_hours_short">%1$d h</string>
     <string name="timer_minutes_short">%1$d min</string>
     <string name="timer_hours_suffix">h</string>
@@ -94,6 +93,9 @@
     <string name="settings_theme_vivid">Vivid colours</string>
     <string name="settings_theme_ios">iOS palette</string>
     <string name="settings_theme_plum">Plum palette</string>
+    <string name="settings_dial_max">Dial maximum</string>
+    <string name="settings_dial_max_summary">%1$d min</string>
+    <string name="settings_dial_max_hint">Longest duration the slider can pick (15–720 minutes).</string>
     <string name="settings_access">Access setup</string>
     <string name="settings_access_summary">Root, Shizuku and battery settings</string>
 
@@ -127,8 +129,6 @@
     <string name="schedule_days">Days</string>
     <string name="schedule_time">Time</string>
     <string name="schedule_time_summary">%1$s · At %2$s</string>
-    <string name="schedule_actions">When it fires</string>
-    <string name="schedule_actions_hint">Each control is switched on or off, or left unchanged, at this time.</string>
     <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="delete_confirm">Delete this schedule?</string>

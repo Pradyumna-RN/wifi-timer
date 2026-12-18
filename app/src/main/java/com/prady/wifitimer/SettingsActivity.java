@@ -2,7 +2,9 @@ package com.prady.wifitimer;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import com.google.android.material.appbar.MaterialToolbar;
@@ -24,6 +26,7 @@ public class SettingsActivity extends ThemedActivity {
     private TextView automationSub;
     private TextView lastRun;
     private TextView themeSub;
+    private TextView dialSub;
     private boolean bindingUi;
 
     @Override
@@ -40,6 +43,7 @@ public class SettingsActivity extends ThemedActivity {
         automationSub = findViewById(R.id.automationSub);
         lastRun = findViewById(R.id.lastRun);
         themeSub = findViewById(R.id.themeSub);
+        dialSub = findViewById(R.id.dialSub);
 
         automationSwitch.setOnCheckedChangeListener((button, checked) -> {
             if (bindingUi) return;
@@ -51,11 +55,14 @@ public class SettingsActivity extends ThemedActivity {
         });
 
         View themeRow = findViewById(R.id.themeRow);
+        View dialRow = findViewById(R.id.dialRow);
         View accessRow = findViewById(R.id.accessRow);
         themeRow.setOnClickListener(view -> chooseTheme());
+        dialRow.setOnClickListener(view -> chooseDialMax());
         accessRow.setOnClickListener(view ->
                 startActivity(new Intent(this, SetupActivity.class)));
         PressScale.attach(themeRow, 0.985f);
+        PressScale.attach(dialRow, 0.985f);
         PressScale.attach(accessRow, 0.985f);
     }
 
@@ -65,6 +72,34 @@ public class SettingsActivity extends ThemedActivity {
         updateAutomationLabel();
         refreshLastRun();
         updateThemeLabel();
+        updateDialLabel();
+    }
+
+    private void updateDialLabel() {
+        dialSub.setText(getString(R.string.settings_dial_max_summary, store.dialMaxMinutes()));
+    }
+
+    /** Any maximum from 15 minutes to 12 hours; the dial's scale follows it. */
+    private void chooseDialMax() {
+        EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setText(String.valueOf(store.dialMaxMinutes()));
+        input.setSelectAllOnFocus(true);
+        int pad = (int) (24 * getResources().getDisplayMetrics().density);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_dial_max)
+                .setMessage(R.string.settings_dial_max_hint)
+                .setView(input, pad, 0, pad, 0)
+                .setPositiveButton(R.string.save, (dialog, which) -> {
+                    try {
+                        int value = Integer.parseInt(input.getText().toString().trim());
+                        store.setDialMaxMinutes(Math.max(15, Math.min(720, value)));
+                        updateDialLabel();
+                    } catch (NumberFormatException ignored) {
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     @Override

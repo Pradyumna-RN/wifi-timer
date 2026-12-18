@@ -26,6 +26,7 @@ public class ScheduleStore {
     private static final String KEY_TIMER_MINUTES = "timer_minutes";
     private static final String KEY_TIMER_RADIOS = "timer_radios";
     private static final String KEY_TIMER_MEDIA = "timer_media";
+    private static final String KEY_DIAL_MAX = "dial_max";
 
     // 2.x storage, read once and converted to events.
     private static final String KEY_LEGACY_TIMERS = "radio_timers";
@@ -197,6 +198,15 @@ public class ScheduleStore {
         if (minutes > 0) {
             prefs.edit().putInt(KEY_TIMER_MINUTES, minutes).apply();
         }
+    }
+
+    /** Longest duration the home-screen dial can pick. */
+    public int dialMaxMinutes() {
+        return prefs.getInt(KEY_DIAL_MAX, 180);
+    }
+
+    public void setDialMaxMinutes(int minutes) {
+        if (minutes > 0) prefs.edit().putInt(KEY_DIAL_MAX, minutes).apply();
     }
 
     // --------------------------------------------------------- timer targets

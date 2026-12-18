@@ -243,25 +243,4 @@
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>
 
-    <!-- Add time: a single + button, same orange rounded square as before. -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="20dp"
-        android:outlineAmbientShadowColor="?attr/colorSecondary"
-        android:outlineSpotShadowColor="?attr/colorSecondary"
-        android:src="@drawable/ic_add"
-        android:stateListAnimator="@null"
-        app:backgroundTint="?attr/colorSecondary"
-        app:elevation="8dp"
-        app:ensureMinTouchTargetSize="false"
-        app:fabCustomSize="64dp"
-        app:fabSize="normal"
-        app:maxImageSize="26dp"
-        app:rippleColor="?attr/colorOnSecondary"
-        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.RadioScheduler.Fab"
-        app:tint="?attr/colorOnSecondary" />
 </FrameLayout>

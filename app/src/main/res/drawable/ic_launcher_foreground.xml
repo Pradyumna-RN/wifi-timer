@@ -9,7 +9,7 @@
 
     <path
         android:fillColor="#FF5A36"
-        android:pathData="M54,62.8 m-6.6,0 a6.6,6.6 0 1,1 13.2,0 a6.6,6.6 0 1,1 -13.2,0" />
+        android:pathData="M54,66.8 m-6.6,0 a6.6,6.6 0 1,1 13.2,0 a6.6,6.6 0 1,1 -13.2,0" />
 
     <path
         android:fillColor="@android:color/transparent"

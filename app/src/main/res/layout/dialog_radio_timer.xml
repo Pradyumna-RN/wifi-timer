@@ -41,25 +41,11 @@
             app:rippleColor="?attr/colorOnPrimary"
             app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.RadioScheduler.Pill" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="@string/schedule_actions"
-            android:textAppearance="@style/Text.RadioScheduler.Section" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="@string/schedule_actions_hint"
-            android:textAppearance="@style/Text.RadioScheduler.Caption" />
-
         <LinearLayout
             android:id="@+id/timerActions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="10dp"
             android:orientation="vertical" />
 
         <TextView
@@ -78,7 +64,7 @@
             android:baselineAligned="false"
             android:orientation="horizontal">
 
-            <com.google.android.material.chip.Chip
+            <CheckBox
                 android:id="@+id/dayMon"
                 style="@style/Widget.RadioScheduler.DayChip"
                 android:layout_width="0dp"
@@ -86,7 +72,7 @@
                 android:layout_weight="1"
                 android:text="@string/day_mon" />
 
-            <com.google.android.material.chip.Chip
+            <CheckBox
                 android:id="@+id/dayTue"
                 style="@style/Widget.RadioScheduler.DayChip"
                 android:layout_width="0dp"
@@ -95,7 +81,7 @@
                 android:layout_weight="1"
                 android:text="@string/day_tue" />
 
-            <com.google.android.material.chip.Chip
+            <CheckBox
                 android:id="@+id/dayWed"
                 style="@style/Widget.RadioScheduler.DayChip"
                 android:layout_width="0dp"
@@ -104,7 +90,7 @@
                 android:layout_weight="1"
                 android:text="@string/day_wed" />
 
-            <com.google.android.material.chip.Chip
+            <CheckBox
                 android:id="@+id/dayThu"
                 style="@style/Widget.RadioScheduler.DayChip"
                 android:layout_width="0dp"
@@ -113,7 +99,7 @@
                 android:layout_weight="1"
                 android:text="@string/day_thu" />
 
-            <com.google.android.material.chip.Chip
+            <CheckBox
                 android:id="@+id/dayFri"
                 style="@style/Widget.RadioScheduler.DayChip"
                 android:layout_width="0dp"
@@ -122,7 +108,7 @@
                 android:layout_weight="1"
                 android:text="@string/day_fri" />
 
-            <com.google.android.material.chip.Chip
+            <CheckBox
                 android:id="@+id/daySat"
                 style="@style/Widget.RadioScheduler.DayChip"
                 android:layout_width="0dp"
@@ -131,7 +117,7 @@
                 android:layout_weight="1"
                 android:text="@string/day_sat" />
 
-            <com.google.android.material.chip.Chip
+            <CheckBox
                 android:id="@+id/daySun"
                 style="@style/Widget.RadioScheduler.DayChip"
                 android:layout_width="0dp"

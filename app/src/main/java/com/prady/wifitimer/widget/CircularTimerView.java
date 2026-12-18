@@ -38,7 +38,7 @@ public class CircularTimerView extends View {
     }
 
     public static final int MIN_MINUTES = 1;
-    public static final int MAX_MINUTES = 180;
+    public static final int DEFAULT_MAX_MINUTES = 180;
     private static final int FINE_STEP = 1;
     private static final int COARSE_STEP = 5;
     /**
@@ -69,6 +69,7 @@ public class CircularTimerView extends View {
     private final Typeface displayTypeface;
     private final Typeface unitTypeface;
 
+    private int maxMinutes = DEFAULT_MAX_MINUTES;
     private int minutes = 30;
     private float rawMinutes = 30f;
     private boolean running;
@@ -135,8 +136,26 @@ public class CircularTimerView extends View {
         return minutes;
     }
 
+    /** Longest duration the dial can pick (user setting, default 180 minutes). */
+    public int getMaxMinutes() {
+        return maxMinutes;
+    }
+
+    public void setMaxMinutes(int max) {
+        int clamped = Math.max(MIN_MINUTES + 1, max);
+        if (clamped == maxMinutes) return;
+        float from = displayedFraction();
+        maxMinutes = clamped;
+        if (minutes > maxMinutes) {
+            minutes = maxMinutes;
+            rawMinutes = maxMinutes;
+            if (listener != null) listener.onMinutesChanged(minutes);
+        }
+        animateFractionTo(targetFraction(), from, 200L);
+    }
+
     public void setMinutes(int minutes) {
-        int clamped = Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, minutes));
+        int clamped = Math.max(MIN_MINUTES, Math.min(maxMinutes, minutes));
         rawMinutes = clamped;
         if (clamped == this.minutes && !running) return;
         float from = displayedFraction();
@@ -144,7 +163,7 @@ public class CircularTimerView extends View {
         running = false;
         updateDescription();
         // Gently sweep to the new length instead of teleporting the ring.
-        animateFractionTo(clamped / (float) MAX_MINUTES, from, 240L);
+        animateFractionTo(clamped / (float) maxMinutes, from, 240L);
         if (listener != null) listener.onMinutesChanged(clamped);
     }
 
@@ -173,7 +192,7 @@ public class CircularTimerView extends View {
         if (running) {
             return Math.max(0f, Math.min(1f, remainingMs / (float) totalMs));
         }
-        return minutes / (float) MAX_MINUTES;
+        return minutes / (float) maxMinutes;
     }
 
     private float displayedFraction() {
@@ -370,13 +389,13 @@ public class CircularTimerView extends View {
                 long dt = Math.max(1L, now - lastEventTime);
                 float speed = Math.abs(delta) / (float) dt;
 
-                rawMinutes += delta / TRACK_SWEEP * MAX_MINUTES;
-                rawMinutes = Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, rawMinutes));
+                rawMinutes += delta / TRACK_SWEEP * maxMinutes;
+                rawMinutes = Math.max(MIN_MINUTES, Math.min(maxMinutes, rawMinutes));
 
                 // Quick flicks land on 5-minute marks; slow turns land on 1.
                 int step = speed >= FAST_DEGREES_PER_MS ? COARSE_STEP : FINE_STEP;
                 int snapped = Math.round(rawMinutes / step) * step;
-                snapped = Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, snapped));
+                snapped = Math.max(MIN_MINUTES, Math.min(maxMinutes, snapped));
                 if (snapped != minutes) {
                     minutes = snapped;
                     if (snapped != lastHapticMinute) {
