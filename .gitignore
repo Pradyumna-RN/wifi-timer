@@ -13,7 +13,6 @@ captures/
 keystore/
 *.jks
 *.keystore
-*.apk
 *.aab
 
 # OS / editor noise
